@@ -1,8 +1,11 @@
 IDEAS testing framework
 ============
+Currently, the IDEAS library is tested using Dymola version 2026x Refresh 1. 
 
-The IDEAS testing framework relies on [BuildingsPy](https://simulationresearch.lbl.gov/modelica/buildingspy/) to 
-implement regression testing on example models of the library. 
+
+
+The tests are implemented using the [BuildingsPy](https://simulationresearch.lbl.gov/modelica/buildingspy/) 
+framework to implement regression testing on example models of the library. 
 A Docker image with Dymola (`dymimg`) is defined to encapsulate all dependencies and consistently run the tests either 
 locally or in the server. 
 The testing framework automates the tests using GitHub Actions with a self-hosted runner of the Sysi Team at KU Leuven called 
@@ -63,8 +66,8 @@ For example, you can set these environment variables as follows (note that the s
 change in your case):
 ```bash
 export DYMOLAPATH=/path/to/dymola/folder
-export DYMOLAFILE=Dymola_2022x.AM_CAT_Dymola.Linux64.1-1.zip
-export DYMOLAVERSION=dymola-2022x-x86_64
+export DYMOLAFILE=Dymola_2026x_Refresh1.AM_CAT_Dymola.Linux64.1-1.zip
+export DYMOLAVERSION=dymola-2026xRefresh1-x86_64
 ```
 
 ### 3. Build the image
