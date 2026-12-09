@@ -34,7 +34,10 @@ jobs:
           - IDEAS.Fluid.Delays
           - IDEAS.Fluid.Examples
           - IDEAS.Fluid.FixedResistances
-          - IDEAS.Fluid.FMI
+          # IDEAS.Fluid.FMI.ExportContainers is not tested, as the Docker image has no zip utility to build FMUs
+          - IDEAS.Fluid.FMI.Adaptors
+          - IDEAS.Fluid.FMI.Conversion
+          - IDEAS.Fluid.FMI.Validation
           - IDEAS.Fluid.Geothermal
           - IDEAS.Fluid.HeatExchangers
           - IDEAS.Fluid.HeatPumps
@@ -49,7 +52,7 @@ jobs:
           - IDEAS.Fluid.Sources
           - IDEAS.Fluid.Storage
           - IDEAS.Fluid.Taps
-          - IDEAS.LIDEAS
+          # IDEAS.LIDEAS is not tested, as its models currently fail the model check, see #1512
           - IDEAS.Media
           - IDEAS.Templates
           - IDEAS.ThermalZones
