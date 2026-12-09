@@ -75,5 +75,121 @@ jobs:
         run: |
           ls ${{ github.workspace }}
       - name: Run regression tests of ${{ matrix.package }}
+        id: tests
         working-directory: IDEAS/Resources/Scripts/tests
-        run: make test-dymola PACKAGE=\"${{ matrix.package }}\" INTERACTIVE=false
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/ci-results"
+          start=$(date +%s)
+          set +e
+          make test-dymola PACKAGE=\"${{ matrix.package }}\" INTERACTIVE=false 2>&1 | tee "$GITHUB_WORKSPACE/ci-results/test-output.log"
+          rc=${PIPESTATUS[0]}
+          echo "duration=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+          exit $rc
+      # The steps below also run when the tests fail, to keep the results and logs
+      - name: Collect results and logs
+        if: ${{ always() }}
+        shell: bash
+        env:
+          PACKAGE: ${{ matrix.package }}
+          OUTCOME: ${{ steps.tests.outcome }}
+          DURATION: ${{ steps.tests.outputs.duration }}
+        run: |
+          out=ci-results
+          log="$out/test-output.log"
+          mkdir -p "$out/summary" "$out/logs"
+          # Result of this package, used by the summary job
+          warnings=$(sed -nE 's/.*had ([0-9]+) warnings and ([0-9]+) errors.*/\1/p' "$log" 2>/dev/null | tail -1 || true)
+          errors=$(sed -nE 's/.*had ([0-9]+) warnings and ([0-9]+) errors.*/\2/p' "$log" 2>/dev/null | tail -1 || true)
+          {
+            echo "package=$PACKAGE"
+            echo "outcome=$OUTCOME"
+            echo "duration=$DURATION"
+            echo "warnings=$warnings"
+            echo "errors=$errors"
+          } > "$out/summary/$PACKAGE.env"
+          grep -E '^\*\*\* (Error|Warning):' "$log" > "$out/summary/$PACKAGE.messages.txt" 2>/dev/null || true
+          # Logs of BuildingsPy and Dymola, and funnel comparison files (only kept when tests fail)
+          cp "$log" "$out/logs/" 2>/dev/null || true
+          cp IDEAS/*.log "$out/logs/" 2>/dev/null || true
+          cp -r IDEAS/funnel_comp "$out/logs/" 2>/dev/null || true
+      - name: Upload result for the summary
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-${{ matrix.package }}
+          path: ci-results/summary/
+          retention-days: 7
+          overwrite: true
+      - name: Upload logs and funnel comparison files
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.package }}
+          path: ci-results/logs/
+          retention-days: 14
+          overwrite: true
+          if-no-files-found: ignore
+  summary:
+    name: Summary
+    needs: test
+    if: ${{ !cancelled() }}
+    # Runs on a GitHub-hosted runner, as it does not need Dymola
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download results of all packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: results
+      - name: Write overview to the summary page
+        shell: python3 {0}
+        run: |
+          import glob, os
+
+          ICONS = {"success": "✅", "failure": "❌", "cancelled": "⏹️", "skipped": "⏭️"}
+
+          def read_result(path):
+              with open(path) as f:
+                  res = dict(l.split("=", 1) for l in f.read().splitlines() if "=" in l)
+              msg_path = path[:-len(".env")] + ".messages.txt"
+              res["messages"] = open(msg_path).read().splitlines() if os.path.exists(msg_path) else []
+              return res
+
+          def duration(seconds):
+              return f"{int(seconds) // 60}:{int(seconds) % 60:02d}" if seconds.isdigit() else "–"
+
+          results = [read_result(p) for p in glob.glob("results/*.env")]
+          # Failed packages first, then alphabetically
+          results.sort(key=lambda r: (r.get("outcome") == "success", r.get("package", "")))
+          n_ok = sum(r.get("outcome") == "success" for r in results)
+
+          lines = [
+              "## Regression tests",
+              "",
+              f"**{len(results)} packages: {n_ok} passed, {len(results) - n_ok} failed**",
+              "",
+              "| | Package | Duration (min:s) | Warnings | Errors |",
+              "|---|---|---|---|---|",
+          ]
+          for r in results:
+              lines.append(
+                  f"| {ICONS.get(r.get('outcome'), '❔')} | `{r.get('package')}` | {duration(r.get('duration', ''))} "
+                  f"| {r.get('warnings') or '–'} | {r.get('errors') or '–'} |")
+
+          failed = [r for r in results if r.get("outcome") != "success" and r["messages"]]
+          if failed:
+              lines += ["", "### Messages of failed packages", ""]
+              for r in failed:
+                  msgs = r["messages"]
+                  shown = msgs[:30] + ([f"... and {len(msgs) - 30} more"] if len(msgs) > 30 else [])
+                  lines += [f"<details><summary><code>{r['package']}</code> ({len(msgs)} messages)</summary>",
+                            "", "```", *shown, "```", "", "</details>"]
+
+          lines += ["", "Full logs and funnel comparison files are available as the artifacts "
+                        "`logs-<package>` at the bottom of this page."]
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
