@@ -27,6 +27,10 @@ deviations:
       documents the solar collector tilt convention.
     issue: https://github.com/open-ideas/IDEAS/issues/894
 
+  - path: IDEAS/Types/Tilt/package.order
+    decision: frozen
+    reason: Contains the IDEAS constant Tilt.Other (see Types/Tilt/package.mo).
+
   - path: IDEAS/BoundaryConditions/Types.mo
     decision: keep
     reason: >-

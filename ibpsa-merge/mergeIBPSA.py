@@ -303,7 +303,8 @@ def cmd_check(args, report=None, main=None):
             (cosmetic if is_cosmetic_difference(vendor, main, p) else differing).append(p)
 
     unregistered = [p for p in differing if p not in deviations]
-    stale = [p for p in deviations if p not in differing and p not in missing_main]
+    stale = [p for p in deviations if p not in differing and p not in missing_main
+             and not is_ignored_for_deviations(p)]
 
     lines = ["## Deviations of `{}` from IBPSA (`{}`)".format(main, vendor), ""]
     lines.append("Last merged IBPSA commit: `{}`".format(ibpsa_commit_of(vendor) or "unknown"))
@@ -456,6 +457,11 @@ def cmd_integrate(args):
             git("rm", "-q", "--", p)   # deleted in IDEAS
             continue
         git("add", "--", p)
+
+    # .copiedFiles.txt always follows the vendor branch.
+    if COPIED_FILES in conflicts:
+        git("checkout", "--theirs", "--", COPIED_FILES)
+        git("add", "--", COPIED_FILES)
 
     # 2. Frozen files: always keep the IDEAS version.
     frozen = [p for p, e in deviations.items() if e["decision"] == "frozen" and p in changed_paths]
