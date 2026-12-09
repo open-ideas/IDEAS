@@ -9,18 +9,62 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  build:
+  test:
+    name: Test ${{ matrix.package }}
     runs-on: blizz
-    timeout-minutes: 15
+    timeout-minutes: 60
+    strategy:
+      # Run all packages, even if one fails, but one at a time on the single runner
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        package:
+          - IDEAS.Airflow
+          - IDEAS.BoundaryConditions
+          - IDEAS.Buildings.Components
+          - IDEAS.Buildings.Examples
+          - IDEAS.Buildings.Validation
+          - IDEAS.Controls
+          - IDEAS.Electrical
+          - IDEAS.Examples
+          - IDEAS.Fluid.Actuators
+          - IDEAS.Fluid.BaseClasses
+          - IDEAS.Fluid.CHPs
+          - IDEAS.Fluid.Chillers
+          - IDEAS.Fluid.Delays
+          - IDEAS.Fluid.Examples
+          - IDEAS.Fluid.FixedResistances
+          - IDEAS.Fluid.FMI
+          - IDEAS.Fluid.Geothermal
+          - IDEAS.Fluid.HeatExchangers
+          - IDEAS.Fluid.HeatPumps
+          - IDEAS.Fluid.Humidifiers
+          - IDEAS.Fluid.Interfaces
+          - IDEAS.Fluid.MassExchangers
+          - IDEAS.Fluid.MixingVolumes
+          - IDEAS.Fluid.Movers
+          - IDEAS.Fluid.PVTCollectors
+          - IDEAS.Fluid.Sensors
+          - IDEAS.Fluid.SolarCollectors
+          - IDEAS.Fluid.Sources
+          - IDEAS.Fluid.Storage
+          - IDEAS.Fluid.Taps
+          - IDEAS.LIDEAS
+          - IDEAS.Media
+          - IDEAS.Templates
+          - IDEAS.ThermalZones
+          - IDEAS.Utilities
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event"
       - run: echo "🐧 This job is now running on a ${{ runner.os }} server called Blizzard hosted by The SySi team at KU Leuven"
       - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}"
       - run: echo "The following commands are used to remove files inside container to ensure cleanup and avoid permission errors"
-      - run: docker stop dymimg > /dev/null 2>&1 || true 
+      - run: docker stop dymimg > /dev/null 2>&1 || true
       - run: docker run --name dymimg --detach=true --rm -v /home/UnitTests_IDEAS/actions-runner/_work/IDEAS/IDEAS:/home/developer/IDEAS -w /home/developer/IDEAS -it dymimg
       - run: docker exec -t dymimg /bin/bash -c "rm -rf IDEAS && exit"
       - run: docker stop dymimg > /dev/null 2>&1 || true
+      # Each matrix job checks out the code itself, so that a run of another
+      # pull request in between cannot change the code that is being tested
       - name: Check out repository code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,15 +72,8 @@ jobs:
       - name: Change permissions of repository folder
         run: chmod -R 777 /home/UnitTests_IDEAS/actions-runner/_work
       - name: List of files in the repository
-        run: | 
-         ls ${{ github.workspace }}
-  test:
-    runs-on: blizz
-    needs: build
-    timeout-minutes: 60
-    defaults:
-      run:
+        run: |
+          ls ${{ github.workspace }}
+      - name: Run regression tests of ${{ matrix.package }}
         working-directory: IDEAS/Resources/Scripts/tests
-    steps:
-      - name: Test IDEAS.Fluid.Taps
-        run: make test-dymola PACKAGE=\"IDEAS.Fluid.Taps\" INTERACTIVE=false
+        run: make test-dymola PACKAGE=\"${{ matrix.package }}\" INTERACTIVE=false
