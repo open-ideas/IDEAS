@@ -74,13 +74,15 @@ test-dymola:
 	make cleanup
 	echo "Activating container for testing."
 	make run-detached
+	rc=0; \
 	if [ "${INTERACTIVE}" = "true" ]; then \
-	  	make exec-interactive ARGS="make test-dymola-interactive PACKAGE=${PACKAGE}"; \
+	  	make exec-interactive ARGS="make test-dymola-interactive PACKAGE=${PACKAGE}" || rc=$$?; \
 	else \
-	  	make exec-batch ARGS="make test-dymola-batch PACKAGE=${PACKAGE} && rm -rf ~/IDEAS/IDEAS/funnel_comp"; \
-	fi;
-	cd ../../../ && cat failed-simulator-dymola.log
-	make stop
+	  	make exec-batch ARGS="make test-dymola-batch PACKAGE=${PACKAGE} && rm -rf ~/IDEAS/IDEAS/funnel_comp" || rc=$$?; \
+	fi; \
+	cat ../../../failed-simulator-dymola.log || true; \
+	make stop; \
+	exit $$rc
 
 test-dymola-interactive:
 	cd ${ROOT}/IDEAS && \
