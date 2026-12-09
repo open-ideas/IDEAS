@@ -38,6 +38,15 @@ COPIED_FILES = LIBRARY + "/.copiedFiles.txt"
 REF_RES_DIR = LIBRARY + "/Resources/ReferenceResults/"
 CONVERSION_DIR = "IBPSA/Resources/Scripts/Conversion"
 HEAT_PUMP_CALIBRATION = "Resources/src/fluid/heatpumps/calibration"
+# IBPSA files that BuildingsPy does not copy, with the report title for their changes.
+NOT_MERGED = [
+    ("IBPSA/package.mo",
+     "Changes in IBPSA/package.mo (not merged): update uses(Modelica(version)) in "
+     "IDEAS/package.mo if needed"),
+    ("IBPSA/Resources/Scripts/BuildingsPy/conf.yml",
+     "Changes in the IBPSA unit test configuration (not merged): apply them to "
+     "IDEAS/Resources/Scripts/BuildingsPy/conf.yml if needed"),
+]
 
 DEFAULT_VENDOR_BRANCH = "894_merge"
 DEFAULT_MAIN_BRANCH = "master"
@@ -529,6 +538,15 @@ def cmd_integrate(args):
                 if l.startswith("+") and not l.startswith("+++") and "convert" in l]
         section("New conversion rules in IBPSA: check whether IDEAS-only models need them",
                 conv)
+
+        # Files that BuildingsPy does not merge, but that IDEAS has to follow manually.
+        for src, title in NOT_MERGED:
+            diff = git("diff", old_ibpsa, new_ibpsa, "--", src, cwd=args.ibpsa, check=False)
+            lines = [l for l in diff.splitlines()
+                     if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+            if src == "IBPSA/package.mo":
+                lines = [l for l in lines if re.search(r"uses\(|version|conversion", l)]
+            section(title, [l.strip() for l in lines][:40])
 
     if not remaining:
         git("commit", "-q", "--no-edit")
