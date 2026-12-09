@@ -1,0 +1,50 @@
+# Intentional deviations of IDEAS from the IBPSA library.
+#
+# Every file that is copied from IBPSA (listed in IDEAS/.copiedFiles.txt) but
+# differs on master from the vendor branch must be listed here. Run
+#   python ibpsa-merge/mergeIBPSA.py check
+# to list the deviations that are not registered.
+# Not listed: reference results and package.order files; IDEAS keeps its own
+# versions of these and the merge script handles them automatically.
+#
+# Fields:
+#   path:     file path in the IDEAS repository
+#   decision: keep     - keep the IDEAS change; upstream changes are merged in
+#                        (conflicts are resolved manually)
+#             frozen   - always keep the IDEAS version; upstream changes are
+#                        reverted by the merge script and listed in the report
+#             upstream - keep the IDEAS change until it is accepted in IBPSA,
+#                        then remove the entry and follow IBPSA
+#   reason:   why IDEAS deviates
+#   issue:    (optional) related IDEAS issue or PR
+#   upstream: (optional) related IBPSA issue or PR
+
+deviations:
+  - path: IDEAS/Types/Tilt/package.mo
+    decision: frozen
+    reason: >-
+      IDEAS adds the constant Tilt.Other (dummy tilt for unspecified cases) and
+      documents the solar collector tilt convention.
+    issue: https://github.com/open-ideas/IDEAS/issues/894
+
+  - path: IDEAS/BoundaryConditions/Types.mo
+    decision: keep
+    reason: >-
+      IDEAS adds the enumeration LocalTerrain, used for the wind speed
+      modifiers of the IDEAS weather model.
+
+  - path: IDEAS/Airflow/Multizone/BaseClasses/windPressureLowRise.mo
+    decision: upstream
+    reason: >-
+      Fix of the angle normalization for non-symmetrical profiles
+      (September 14, 2026, Klaas De Jonge).
+
+  - path: IDEAS/Fluid/Sources/BaseClasses/PartialSource.mo
+    decision: upstream
+    reason: >-
+      More informative assert message when a port has more than one
+      connection (instance name and port number).
+
+  - path: IDEAS/BoundaryConditions/UsersGuide.mo
+    decision: upstream
+    reason: Typo fix (irradition -> irradiation).
