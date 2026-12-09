@@ -5,9 +5,13 @@ on:
       - master
       - 1512-improve-regression-testing
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     runs-on: blizz
+    timeout-minutes: 15
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event"
       - run: echo "🐧 This job is now running on a ${{ runner.os }} server called Blizzard hosted by The SySi team at KU Leuven"
@@ -18,7 +22,7 @@ jobs:
       - run: docker exec -t dymimg /bin/bash -c "rm -rf IDEAS && exit"
       - run: docker stop dymimg > /dev/null 2>&1 || true
       - name: Check out repository code
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           clean: true
       - name: Change permissions of repository folder
@@ -29,6 +33,7 @@ jobs:
   test:
     runs-on: blizz
     needs: build
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: IDEAS/Resources/Scripts/tests
