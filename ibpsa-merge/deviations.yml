@@ -1,7 +1,7 @@
 # Intentional deviations of IDEAS from the IBPSA library.
 #
 # Every file that is copied from IBPSA (listed in IDEAS/.copiedFiles.txt) but
-# differs on master from the vendor branch must be listed here. Run
+# differs on master from the branch ibpsa_copy must be listed here. Run
 #   python ibpsa-merge/mergeIBPSA.py check
 # to list the deviations that are not registered.
 # Not listed: reference results and package.order files; IDEAS keeps its own

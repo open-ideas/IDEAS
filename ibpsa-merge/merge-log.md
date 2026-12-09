@@ -11,7 +11,7 @@ until December 2026 they were logged in [#894](https://github.com/open-ideas/IDE
 | 2025-09-25 | [`881b101`](https://github.com/ibpsa/modelica-ibpsa/commit/881b10178f8696c95dbe4851e99c4863c03b3be0) | 2025-09-24 | [#1466](https://github.com/open-ideas/IDEAS/pull/1466) | |
 | 2025-08-14 | [`b6cff3b`](https://github.com/ibpsa/modelica-ibpsa/commit/b6cff3bfe523804f88615c885326b244ba2d923a) | 2025-08-13 | [#1459](https://github.com/open-ideas/IDEAS/pull/1459) | |
 | 2024-10-22 | [`8ed71ca`](https://github.com/ibpsa/modelica-ibpsa/commit/8ed71caee72b911a1d9b5a76e6cb7ed809875e1e) | 2024-10-22 | [#1383](https://github.com/open-ideas/IDEAS/pull/1383) | |
-| 2022-04-01 | [`f36e99e`](https://github.com/ibpsa/modelica-ibpsa/commit/f36e99e064c162dc9772137e7d9990f52b6f59c9) | 2022-03-28 | [#1255](https://github.com/open-ideas/IDEAS/pull/1255) | MSL 4.0.0, IDEAS 3.0.0. Not committed on `894_merge`. |
+| 2022-04-01 | [`f36e99e`](https://github.com/ibpsa/modelica-ibpsa/commit/f36e99e064c162dc9772137e7d9990f52b6f59c9) | 2022-03-28 | [#1255](https://github.com/open-ideas/IDEAS/pull/1255) | MSL 4.0.0, IDEAS 3.0.0. Not committed on `894_merge` (now `ibpsa_copy`). |
 | 2021-09-16 | [`f15e041`](https://github.com/ibpsa/modelica-ibpsa/commit/f15e041c818bfc38b5b32aa8ad8e3e119ffc92de) | 2021-08-16 | [#1231](https://github.com/open-ideas/IDEAS/pull/1231) | |
 | 2020-11-16 | [`443cb50`](https://github.com/ibpsa/modelica-ibpsa/commit/443cb50b7ce58ac1585688b5de479fb98de274b1) | 2020-11-10 | [#1180](https://github.com/open-ideas/IDEAS/pull/1180) | |
 | 2020-06-10 | [`e06b164`](https://github.com/ibpsa/modelica-ibpsa/commit/e06b164a0dbb6734563c45f0a993986ae5a37709) | 2020-06-10 | [#1145](https://github.com/open-ideas/IDEAS/pull/1145) | |

@@ -14,17 +14,17 @@ Merges are discussed in [#1513](https://github.com/open-ideas/IDEAS/issues/1513)
 
 ## How it works
 
-The branch `894_merge` (the *vendor branch*) holds the IDEAS library as produced by the
+The branch `ibpsa_copy` (the *copy branch*) holds the IDEAS library as produced by the
 [BuildingsPy merger](https://github.com/lbl-srg/BuildingsPy/blob/master/buildingspy/development/merger.py):
 an unmodified, renamed copy of IBPSA, plus old versions of the IDEAS-only files.
-IDEAS changes are never committed to it.
+IDEAS changes are never committed to it. Until December 2026 this branch was called `894_merge`.
 
 A merge has two steps:
 
-1. **vendor**: copy a new IBPSA commit onto `894_merge` and commit it.
-2. **integrate**: merge `894_merge` into a new branch from `master`.
+1. **copy**: copy a new IBPSA commit onto `ibpsa_copy` and commit it.
+2. **integrate**: merge `ibpsa_copy` into a new branch from `master`.
 
-Because Git merges only the changes between the previous and the new vendor commit,
+Because Git merges only the changes between the previous and the new commit on `ibpsa_copy`,
 IBPSA developments are applied to IDEAS, while IDEAS changes to IBPSA files are kept.
 If both changed the same lines, Git reports a conflict.
 
@@ -34,8 +34,8 @@ are never touched.
 
 ### What the script does
 
-`vendor`
-- checks out the IBPSA commit and `894_merge` in temporary git worktrees, so that your
+`copy`
+- checks out the IBPSA commit and `ibpsa_copy` in temporary git worktrees, so that your
   working copies are not touched (no `git clean`, no branch switch)
 - runs the BuildingsPy merger, including the IBPSA reference results
 - copies `Resources/src/fluid/heatpumps/calibration` completely (BuildingsPy does not
@@ -47,9 +47,9 @@ are never touched.
 - commits with the message `IBPSA merge <commit>` and the trailer `IBPSA-Commit: <commit>`
 
 `integrate`
-- creates the branch `ibpsa_merge_<commit>` from `master` and merges `894_merge` into it
+- creates the branch `ibpsa_merge_<commit>` from `master` and merges `ibpsa_copy` into it
 - resolves conflicts in reference results with the IDEAS version
-- resolves conflicts in `.copiedFiles.txt` with the vendor version
+- resolves conflicts in `.copiedFiles.txt` with the `ibpsa_copy` version
 - combines conflicting `package.order` files
 - restores the IDEAS version of files registered as `frozen` in `deviations.yml`
 - commits the merge if no conflicts remain
@@ -61,7 +61,7 @@ are never touched.
   configuration `conf.yml`). Paste it in the pull request description.
 
 `check`
-- compares `master` (or `--main-branch`) with `894_merge` and lists all deviations,
+- compares `master` (or `--main-branch`) with `ibpsa_copy` and lists all deviations,
   in particular those that are not registered in `deviations.yml`
 
 The script never pushes.
@@ -97,11 +97,11 @@ by `check` and should be reverted.
 - A clone of [modelica-ibpsa](https://github.com/ibpsa/modelica-ibpsa) next to the IDEAS
   repository (`../modelica-ibpsa`), or pass its location with `--ibpsa <path>`.
 - A clean IDEAS working copy (commit or stash your changes).
-- An up-to-date local `894_merge` and `master`:
+- An up-to-date local `ibpsa_copy` and `master`:
 
   ```
   git fetch origin
-  git branch -f 894_merge origin/894_merge   # or: git fetch origin 894_merge:894_merge
+  git branch -f ibpsa_copy origin/ibpsa_copy
   git switch master && git pull
   ```
 
@@ -122,7 +122,7 @@ from a clean state.
 python ibpsa-merge/mergeIBPSA.py merge --commit <IBPSA commit>
 ```
 
-`--commit` defaults to `origin/master` of IBPSA (fetched first). This runs `vendor` and
+`--commit` defaults to `origin/master` of IBPSA (fetched first). This runs `copy` and
 `integrate`; they can also be run separately. Use `--keep-worktrees` to inspect the result
 of the BuildingsPy merger.
 
@@ -144,14 +144,14 @@ of the BuildingsPy merger.
 - Run the unit tests (see *Unit testing* in the main [README](../README.md)) and update the reference
   results where the changes are expected.
 - Add an entry to `merge-log.md`.
-- Push `894_merge` and the merge branch:
+- Push `ibpsa_copy` and the merge branch:
 
   ```
-  git push origin 894_merge
+  git push origin ibpsa_copy
   git push -u origin ibpsa_merge_<commit>
   ```
 
 - Open a pull request to `master` and comment in
   [#1513](https://github.com/open-ideas/IDEAS/issues/1513) with a link to it.
 
-Push `894_merge` before the pull request is merged: the next merge starts from it.
+Push `ibpsa_copy` before the pull request is merged: the next merge starts from it.

@@ -4,19 +4,19 @@
 See README.md in this folder for the full procedure. In short:
 
   python ibpsa-merge/mergeIBPSA.py check
-      Compare master with the vendor branch and report deviations from IBPSA
+      Compare master with the copy branch and report deviations from IBPSA
       that are not registered in deviations.yml.
 
-  python ibpsa-merge/mergeIBPSA.py vendor --commit <IBPSA commit>
-      Copy IBPSA (at the given commit) onto the vendor branch, using the
+  python ibpsa-merge/mergeIBPSA.py copy --commit <IBPSA commit>
+      Copy IBPSA (at the given commit) onto the copy branch, using the
       BuildingsPy merger, and commit the result.
 
   python ibpsa-merge/mergeIBPSA.py integrate
-      Create a merge branch from master, merge the vendor branch into it,
+      Create a merge branch from master, merge the copy branch into it,
       resolve the reference-result conflicts and write a merge report.
 
   python ibpsa-merge/mergeIBPSA.py merge --commit <IBPSA commit>
-      vendor + integrate.
+      copy + integrate.
 
 The script never runs `git clean`, never pushes and never touches the
 IBPSA working copy: IBPSA is checked out in a separate git worktree.
@@ -48,7 +48,7 @@ NOT_MERGED = [
      "IDEAS/Resources/Scripts/BuildingsPy/conf.yml if needed"),
 ]
 
-DEFAULT_VENDOR_BRANCH = "894_merge"
+DEFAULT_COPY_BRANCH = "ibpsa_copy"
 DEFAULT_MAIN_BRANCH = "master"
 DEFAULT_IBPSA_REPO = os.path.join(os.path.dirname(IDEAS_REPO), "modelica-ibpsa")
 # Short paths: IDEAS contains long file names and Windows limits paths to 260 characters.
@@ -104,7 +104,7 @@ def require_clean(cwd, what):
 
 
 def ibpsa_commit_of(ref):
-    """Return the IBPSA commit that was merged in vendor commit `ref`, searching back in history."""
+    """Return the IBPSA commit that was merged in copy commit `ref`, searching back in history."""
     out = git("log", "--format=%H%x00%B%x01", "-200", ref)
     for entry in out.split("\x01"):
         if "\x00" not in entry:
@@ -229,7 +229,7 @@ def restore_package_orders(worktree):
                 f.write("\n".join(merged) + "\n")
 
 
-def copy_heat_pump_calibration(mer, ibpsa_wt, vendor_wt):
+def copy_heat_pump_calibration(mer, ibpsa_wt, copy_wt):
     """Copy the heat pump calibration folder completely.
 
     BuildingsPy only copies files of this folder that do not exist yet and omits the
@@ -237,7 +237,7 @@ def copy_heat_pump_calibration(mer, ibpsa_wt, vendor_wt):
     upstream changes are never copied. Returns the copied files as repo paths.
     """
     src_root = os.path.join(ibpsa_wt, "IBPSA", *HEAT_PUMP_CALIBRATION.split("/"))
-    des_root = os.path.join(vendor_wt, LIBRARY, *HEAT_PUMP_CALIBRATION.split("/"))
+    des_root = os.path.join(copy_wt, LIBRARY, *HEAT_PUMP_CALIBRATION.split("/"))
     if not os.path.isdir(src_root):
         return []
     copied = []
@@ -258,7 +258,7 @@ def copy_heat_pump_calibration(mer, ibpsa_wt, vendor_wt):
     for root, _, files in os.walk(des_root):
         for name in files:
             full = os.path.join(root, name)
-            rel = os.path.relpath(full, vendor_wt).replace(os.sep, "/")
+            rel = os.path.relpath(full, copy_wt).replace(os.sep, "/")
             if rel not in keep:
                 os.remove(full)
     return copied
@@ -289,16 +289,16 @@ def remove_worktree(repo, path):
 # Commands
 # ----------------------------------------------------------------------------
 def cmd_check(args, report=None, main=None):
-    """Report deviations between the main branch and the vendor branch."""
-    main, vendor = main or args.main_branch, args.vendor_branch
+    """Report deviations between the main branch and the copy branch."""
+    main, copy_branch = main or args.main_branch, args.copy_branch
     deviations = load_deviations()
-    copied = read_copied_files(vendor)
+    copied = read_copied_files(copy_branch)
     if not copied:
-        raise MergeError("No {} on {}.".format(COPIED_FILES, vendor))
-    vb = blob_ids(vendor)
+        raise MergeError("No {} on {}.".format(COPIED_FILES, copy_branch))
+    vb = blob_ids(copy_branch)
     mb = blob_ids(main)
 
-    differing, cosmetic, missing_vendor, missing_main = [], [], [], []
+    differing, cosmetic, missing_copy, missing_main = [], [], [], []
     for p in copied:
         if is_ignored_for_deviations(p):
             continue
@@ -307,16 +307,16 @@ def cmd_check(args, report=None, main=None):
         if p not in mb:
             missing_main.append(p)
         elif p not in vb:
-            missing_vendor.append(p)
+            missing_copy.append(p)
         elif mb[p] != vb[p]:
-            (cosmetic if is_cosmetic_difference(vendor, main, p) else differing).append(p)
+            (cosmetic if is_cosmetic_difference(copy_branch, main, p) else differing).append(p)
 
     unregistered = [p for p in differing if p not in deviations]
     stale = [p for p in deviations if p not in differing and p not in missing_main
              and not is_ignored_for_deviations(p)]
 
-    lines = ["## Deviations of `{}` from IBPSA (`{}`)".format(main, vendor), ""]
-    lines.append("Last merged IBPSA commit: `{}`".format(ibpsa_commit_of(vendor) or "unknown"))
+    lines = ["## Deviations of `{}` from IBPSA (`{}`)".format(main, copy_branch), ""]
+    lines.append("Last merged IBPSA commit: `{}`".format(ibpsa_commit_of(copy_branch) or "unknown"))
     lines.append("")
 
     def section(title, items, fmt=lambda p: "- `{}`".format(p)):
@@ -331,7 +331,7 @@ def cmd_check(args, report=None, main=None):
     section("Only BOM / line endings / trailing whitespace differ: follow IBPSA", cosmetic)
     section("Registered but no longer deviating: remove from deviations.yml", stale)
     section("Copied from IBPSA but not in IDEAS", missing_main)
-    section("In .copiedFiles.txt but not committed on the vendor branch", missing_vendor)
+    section("In .copiedFiles.txt but not committed on the copy branch", missing_copy)
     text = "\n".join(lines)
     if report is not None:
         report.append(text)
@@ -340,7 +340,7 @@ def cmd_check(args, report=None, main=None):
     return 1 if (unregistered or cosmetic) and args.strict else 0
 
 
-def cmd_vendor(args):
+def cmd_copy(args):
     try:
         import buildingspy.development.merger as merger
     except ImportError:
@@ -357,32 +357,32 @@ def cmd_vendor(args):
         raise MergeError("IBPSA commit {} not found in {}.".format(args.commit, ibpsa_repo))
     ibpsa_date = git("log", "-1", "--format=%cs", ibpsa_sha, cwd=ibpsa_repo).strip()
 
-    vendor = args.vendor_branch
-    if not rev_parse(vendor):
-        raise MergeError("Vendor branch {} does not exist locally. Run: git fetch origin "
-                         "{v}:{v}".format(vendor, v=vendor))
-    remote = "origin/" + vendor
-    if rev_parse(remote) and not git_ok("merge-base", "--is-ancestor", remote, vendor):
+    copy_branch = args.copy_branch
+    if not rev_parse(copy_branch):
+        raise MergeError("Copy branch {} does not exist locally. Run: git fetch origin "
+                         "{v}:{v}".format(copy_branch, v=copy_branch))
+    remote = "origin/" + copy_branch
+    if rev_parse(remote) and not git_ok("merge-base", "--is-ancestor", remote, copy_branch):
         raise MergeError("Local {v} is behind or diverged from {r}. Update it first, e.g. "
-                         "git fetch origin {v}:{v}".format(v=vendor, r=remote))
-    previous = ibpsa_commit_of(vendor)
-    log("Vendor branch {} contains IBPSA {}; merging IBPSA {} ({}).".format(
-        vendor, previous or "unknown", ibpsa_sha[:10], ibpsa_date))
+                         "git fetch origin {v}:{v}".format(v=copy_branch, r=remote))
+    previous = ibpsa_commit_of(copy_branch)
+    log("Copy branch {} contains IBPSA {}; merging IBPSA {} ({}).".format(
+        copy_branch, previous or "unknown", ibpsa_sha[:10], ibpsa_date))
 
     os.makedirs(args.workdir, exist_ok=True)
     ibpsa_wt = os.path.join(args.workdir, "ibpsa")
-    vendor_wt = os.path.join(args.workdir, "vendor")
+    copy_wt = os.path.join(args.workdir, "copy")
     add_worktree(ibpsa_repo, ibpsa_wt, ibpsa_sha)
-    add_worktree(IDEAS_REPO, vendor_wt, None, branch=vendor)
+    add_worktree(IDEAS_REPO, copy_wt, None, branch=copy_branch)
     try:
         log("Running the BuildingsPy merger ...")
-        mer = merger.IBPSA(os.path.join(ibpsa_wt, "IBPSA"), os.path.join(vendor_wt, LIBRARY))
+        mer = merger.IBPSA(os.path.join(ibpsa_wt, "IBPSA"), os.path.join(copy_wt, LIBRARY))
         mer.merge(overwrite_reference_results=True)
 
         log("Post-processing ...")
-        hea_pum_files = copy_heat_pump_calibration(mer, ibpsa_wt, vendor_wt)
+        hea_pum_files = copy_heat_pump_calibration(mer, ibpsa_wt, copy_wt)
         # .copiedFiles.txt with forward slashes, so that it works on Windows and Linux.
-        cop = os.path.join(vendor_wt, COPIED_FILES)
+        cop = os.path.join(copy_wt, COPIED_FILES)
         with open(cop, encoding="utf-8") as f:
             content = f.read().replace("\\", "/")
         lines = content.splitlines()
@@ -392,32 +392,32 @@ def cmd_vendor(args):
         content = "\n".join(header + sorted(listed)) + "\n"
         with open(cop, "w", encoding="utf-8", newline="\n") as f:
             f.write(content)
-        restore_package_orders(vendor_wt)
+        restore_package_orders(copy_wt)
 
-        git("add", "-A", "--", LIBRARY, cwd=vendor_wt)
+        git("add", "-A", "--", LIBRARY, cwd=copy_wt)
         # Files that are copied but excluded by .gitignore (e.g. Resources/Data/*.txt).
         copied = [l.strip() for l in content.splitlines() if l.strip() and not l.startswith("#")]
         ignored = git("ls-files", "--others", "--ignored", "--exclude-standard", "--", LIBRARY,
-                      cwd=vendor_wt).splitlines()
+                      cwd=copy_wt).splitlines()
         forced = sorted(p for p in set(ignored) & set(copied) if not p.endswith(NOT_COMMITTED))
         for i in range(0, len(forced), 100):
-            git("add", "-f", "--", *forced[i:i + 100], cwd=vendor_wt)
+            git("add", "-f", "--", *forced[i:i + 100], cwd=copy_wt)
 
-        if not git("diff", "--cached", "--name-only", cwd=vendor_wt).strip():
-            log("No changes: the vendor branch already contains IBPSA {}.".format(ibpsa_sha[:10]))
+        if not git("diff", "--cached", "--name-only", cwd=copy_wt).strip():
+            log("No changes: the copy branch already contains IBPSA {}.".format(ibpsa_sha[:10]))
             return 0
-        stat = git("diff", "--cached", "--shortstat", cwd=vendor_wt).strip()
+        stat = git("diff", "--cached", "--shortstat", cwd=copy_wt).strip()
         msg = ("IBPSA merge {sha}\n\nMerged IBPSA commit {sha} ({date}) with "
                "ibpsa-merge/mergeIBPSA.py.\nPrevious IBPSA commit: {prev}\n\n"
                "IBPSA-Commit: {sha}\n").format(sha=ibpsa_sha, date=ibpsa_date,
                                                prev=previous or "unknown")
-        git("commit", "-q", "-m", msg, cwd=vendor_wt)
-        log("Committed on {}: {}".format(vendor, stat))
+        git("commit", "-q", "-m", msg, cwd=copy_wt)
+        log("Committed on {}: {}".format(copy_branch, stat))
         if forced:
             log("Force-added {} copied files that are ignored by .gitignore.".format(len(forced)))
     finally:
         if not args.keep_worktrees:
-            remove_worktree(IDEAS_REPO, vendor_wt)
+            remove_worktree(IDEAS_REPO, copy_wt)
             remove_worktree(ibpsa_repo, ibpsa_wt)
             try:
                 os.rmdir(args.workdir)
@@ -434,27 +434,27 @@ def classes_of(path):
 
 
 def cmd_integrate(args):
-    main, vendor = args.main_branch, args.vendor_branch
+    main, copy_branch = args.main_branch, args.copy_branch
     require_clean(IDEAS_REPO, "IDEAS")
-    vendor_sha = rev_parse(vendor)
-    base = git("merge-base", main, vendor).strip()
-    if base == vendor_sha:
-        raise MergeError("{} is already merged into {}.".format(vendor, main))
-    new_ibpsa, old_ibpsa = ibpsa_commit_of(vendor), ibpsa_commit_of(base)
-    branch = args.branch or "ibpsa_merge_{}".format((new_ibpsa or vendor_sha)[:7])
+    copy_sha = rev_parse(copy_branch)
+    base = git("merge-base", main, copy_branch).strip()
+    if base == copy_sha:
+        raise MergeError("{} is already merged into {}.".format(copy_branch, main))
+    new_ibpsa, old_ibpsa = ibpsa_commit_of(copy_branch), ibpsa_commit_of(base)
+    branch = args.branch or "ibpsa_merge_{}".format((new_ibpsa or copy_sha)[:7])
     deviations = load_deviations()
 
-    log("Creating branch {} from {} and merging {} ...".format(branch, main, vendor))
+    log("Creating branch {} from {} and merging {} ...".format(branch, main, copy_branch))
     git("switch", "-c", branch, main)
-    msg = "Merge IBPSA {} ({}) into {}".format((new_ibpsa or "?")[:10], vendor, main)
-    git_ok("merge", "--no-ff", "--no-commit", "-m", msg, vendor)  # fails on conflicts
+    msg = "Merge IBPSA {} ({}) into {}".format((new_ibpsa or "?")[:10], copy_branch, main)
+    git_ok("merge", "--no-ff", "--no-commit", "-m", msg, copy_branch)  # fails on conflicts
 
     report = ["# IBPSA merge report", "",
               "- IBPSA: `{}` -> `{}`".format(old_ibpsa or "?", new_ibpsa or "?"),
-              "- Branch: `{}` (from `{}`, merging `{}`)".format(branch, main, vendor),
+              "- Branch: `{}` (from `{}`, merging `{}`)".format(branch, main, copy_branch),
               "- Date: {}".format(datetime.date.today().isoformat()), ""]
 
-    changed = git("diff", "--name-status", "--no-renames", base, vendor, "--", LIBRARY).splitlines()
+    changed = git("diff", "--name-status", "--no-renames", base, copy_branch, "--", LIBRARY).splitlines()
     changed = [l.split("\t", 1) for l in changed]
     changed_paths = {p for _, p in changed}
 
@@ -467,7 +467,7 @@ def cmd_integrate(args):
             continue
         git("add", "--", p)
 
-    # .copiedFiles.txt always follows the vendor branch.
+    # .copiedFiles.txt always follows the copy branch.
     if COPIED_FILES in conflicts:
         git("checkout", "--theirs", "--", COPIED_FILES)
         git("add", "--", COPIED_FILES)
@@ -528,7 +528,7 @@ def cmd_integrate(args):
             if parts[0][0] in "DR" and parts[1].endswith(".mo"):
                 removed.append((classes_of(parts[1]),
                                 classes_of(parts[2]) if parts[0][0] == "R" else None))
-    copied = set(read_copied_files(vendor))
+    copied = set(read_copied_files(copy_branch))
     users = []
     for old_cls, new_cls in removed:
         hits = git("grep", "-l", "-F", "-w", old_cls, "--", LIBRARY, check=False).split()
@@ -577,7 +577,7 @@ def cmd_integrate(args):
 
 
 def cmd_merge(args):
-    rc = cmd_vendor(args)
+    rc = cmd_copy(args)
     if rc:
         return rc
     return cmd_integrate(args)
@@ -585,7 +585,7 @@ def cmd_merge(args):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--vendor-branch", default=DEFAULT_VENDOR_BRANCH,
+    p.add_argument("--copy-branch", default=DEFAULT_COPY_BRANCH,
                    help="branch with the unmodified IBPSA copy (default: %(default)s)")
     p.add_argument("--main-branch", default=DEFAULT_MAIN_BRANCH,
                    help="IDEAS development branch (default: %(default)s)")
@@ -597,10 +597,10 @@ def main(argv=None):
     check = sub.add_parser("check", help="report deviations of the main branch from IBPSA")
     check.add_argument("--strict", action="store_true",
                        help="exit with 1 if there are unregistered or cosmetic deviations")
-    vendor = sub.add_parser("vendor", help="copy IBPSA onto the vendor branch and commit")
-    integrate = sub.add_parser("integrate", help="merge the vendor branch into a new branch")
-    merge = sub.add_parser("merge", help="vendor + integrate")
-    for s in (vendor, merge):
+    copy_cmd = sub.add_parser("copy", help="copy IBPSA onto the copy branch and commit")
+    integrate = sub.add_parser("integrate", help="merge the copy branch into a new branch")
+    merge = sub.add_parser("merge", help="copy + integrate")
+    for s in (copy_cmd, merge):
         s.add_argument("--commit", default="origin/master",
                        help="IBPSA commit to merge (default: %(default)s)")
         s.add_argument("--no-fetch", dest="fetch", action="store_false",
@@ -613,7 +613,7 @@ def main(argv=None):
 
     args = p.parse_args(argv)
     try:
-        return {"check": cmd_check, "vendor": cmd_vendor,
+        return {"check": cmd_check, "copy": cmd_copy,
                 "integrate": cmd_integrate, "merge": cmd_merge}[args.command](args)
     except MergeError as e:
         log("ERROR: {}".format(e))
