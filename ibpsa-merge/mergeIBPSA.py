@@ -498,7 +498,14 @@ def cmd_integrate(args):
         report.append("## {} ({})".format(title, len(items)))
         if note:
             report.append(note)
-        report.extend("- `{}`".format(i) for i in items) if items else report.append("None.")
+        if not items:
+            report.append("None.")
+        elif len(items) > 15:   # collapsed on GitHub, e.g. when pasted in a pull request
+            report.extend(["", "<details><summary>Show all</summary>", ""])
+            report.extend("- `{}`".format(i) for i in items)
+            report.extend(["", "</details>"])
+        else:
+            report.extend("- `{}`".format(i) for i in items)
         report.append("")
 
     section("Conflicts to resolve manually", remaining)

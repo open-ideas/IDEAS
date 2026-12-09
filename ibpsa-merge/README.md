@@ -53,7 +53,12 @@ are never touched.
 - combines conflicting `package.order` files
 - restores the IDEAS version of files registered as `frozen` in `deviations.yml`
 - commits the merge if no conflicts remain
-- writes a report to `../ibpsa-merge-work/merge-report-<branch>.md` (see below)
+- writes a report to `../ibpsa-merge-work/merge-report-<branch>.md`, i.e. next to the
+  IDEAS repository, outside of it. The report lists the conflicts, the registered
+  deviations and reference results that IBPSA changed, IDEAS-only models that use
+  deleted IBPSA classes, new IBPSA conversion rules, and changes in files that BuildingsPy
+  does not merge (`IBPSA/package.mo`, e.g. the MSL version, and the unit test
+  configuration `conf.yml`). Paste it in the pull request description.
 
 `check`
 - compares `master` (or `--main-branch`) with `894_merge` and lists all deviations,
