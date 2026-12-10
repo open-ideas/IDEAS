@@ -93,14 +93,14 @@ year = {2018}
 ## Release history
 IDEAS v4.0.0 was released on August 20, 2025.
 Detailed release notes are available within the library under the following link:
-[ReleaseNotes](https://github.com/open-ideas/IDEAS/tree/master/IDEAS/UsersGuide/ReleaseNotes).
+[ReleaseNotes](https://github.com/open-ideas/IDEAS/blob/master/IDEAS/UsersGuide.mo).
 Notes for the previous releases notes can also be found there. 
 
 ## Documentation
 The IDEAS library offers comprehensive documentation. Each model includes a dedicated documentation section explaining its implementation details.
 Many models also reference relevant scientific papers. An overview of the key reference papers is provided in the
-[References](https://github.com/open-ideas/IDEAS/blob/master/IDEAS/UsersGuide/References.mo) section of the
-[User's Guide](https://github.com/open-ideas/IDEAS/tree/master/IDEAS/UsersGuide).
+[References](https://github.com/open-ideas/IDEAS/blob/master/IDEAS/UsersGuide.mo) section of the
+[User's Guide](https://github.com/open-ideas/IDEAS/blob/master/IDEAS/UsersGuide.mo).
 
 ## Applications of IDEAS
 IDEAS is widly used across various applications. To gain an overview of how the library has been applied, please consult the
