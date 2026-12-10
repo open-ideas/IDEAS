@@ -1,6 +1,6 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse2 "Adding solar screens"
-  extends DetailedHouse1(win(redeclare Buildings.Components.Shading.Screen shaType));
+model DetailedHouse02 "Adding solar screens"
+  extends DetailedHouse01(win(redeclare Buildings.Components.Shading.Screen shaType));
   Modelica.Blocks.Sources.Constant con(k=1)
     "Solar screen's external control signal"
     annotation (Placement(transformation(extent={{-90,-60},{-70,-40}})));
@@ -10,8 +10,8 @@ equation
   annotation (
     Documentation(info="<html>
 <p>
-This model extends from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1</a>
+This model extends from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01</a>
 and adds a solar shading screen to the window model. 
 Compare the simulation outputs to see the impact on the zone temperature.
 </p>
@@ -43,7 +43,7 @@ The figure below shows the operative zone temperature with (red) and without (bl
 </p>
 <p align=\"center\">
 <img alt=\"The operative zone temperature without (blue) and with (red) screen model.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse2.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse02.png\" width=\"700\"/>
 </p>
 </html>", revisions="<html>
 <ul>
@@ -66,6 +66,6 @@ First implementation for the IDEAS crash course.
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
     __Dymola_Commands(file=
-          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse2.mos"
+          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse02.mos"
         "Simulate and plot"));
-end DetailedHouse2;
+end DetailedHouse02;

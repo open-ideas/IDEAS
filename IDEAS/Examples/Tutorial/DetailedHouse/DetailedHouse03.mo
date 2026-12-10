@@ -1,6 +1,6 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse3 "Adding occupancy and lighting"
-  extends DetailedHouse2(
+model DetailedHouse03 "Adding occupancy and lighting"
+  extends DetailedHouse02(
     zon(
       redeclare replaceable IDEAS.Buildings.Components.Occupants.Fixed occNum(nOccFix=1),
       redeclare IDEAS.Buildings.Components.OccupancyType.OfficeWork occTyp,
@@ -32,8 +32,8 @@ IDEAS.Buildings.Components.LightingControl.OccupancyBased</a>
 </ul>
 <p>
 Similar to the <a href=\"modelica://IDEAS.Buildings.Components.Shading.Screen\">
-IDEAS.Buildings.Components.Shading.Screen</a> model used in <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse2\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse2</a>, these model are utilized <i>internally</i> and can be set in the parameter windows.
+IDEAS.Buildings.Components.Shading.Screen</a> model used in <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse02\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse02</a>, these model are utilized <i>internally</i> and can be set in the parameter windows.
 They should not be dragged and dropped.
 </p>
 <h4>Connection instructions</h4>
@@ -46,7 +46,7 @@ The figure below shows the operative zone temperature without (blue) and with (r
 </p>
 <p align=\"center\">
 <img alt=\"The operative zone temperature without (blue) and with (red) occupant and lighting (both with screen model).\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse3.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse03.png\" width=\"700\"/>
 </p>
 </html>", revisions="<html>
 <ul>
@@ -69,6 +69,6 @@ First implementation for the IDEAS crash course.
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
     __Dymola_Commands(file=
-          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse3.mos"
+          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse03.mos"
         "Simulate and plot"));
-end DetailedHouse3;
+end DetailedHouse03;

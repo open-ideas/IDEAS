@@ -1,5 +1,5 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse5 "New building model with two connected zones"
+model DetailedHouse05 "New building model with two connected zones"
   extends Modelica.Icons.Example;
 
   replaceable package MediumAir = IDEAS.Media.Air "Air medium";
@@ -61,8 +61,8 @@ equation
   annotation (Documentation(info="<html>
 <p>
 This example demonstrates the use of the <code>RectangularZoneTemplate</code>.
-The one-zone implementation with one window of <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1</a> is replaced by 
+The one-zone implementation with one window of <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01</a> is replaced by 
 a two-zone implementation with a north and a south-oriented window.
 Note the different temperature responses of the zones. 
 </p>
@@ -77,8 +77,8 @@ IDEAS.BoundaryConditions.SimInfoManager</a>
 IDEAS.Buildings.Components.RectangularZoneTemplate</a>
 </li>
 <li>
-Construction and glazing records from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1</a>
+Construction and glazing records from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01</a>
 </li>
 </ul>
 <h4>Connection instructions</h4>
@@ -97,7 +97,7 @@ Note the large effect that the window placement has on the zone dynamics!
 <p align=\"center\">
 <img alt=\"Zone temperature for the zone with the north oriented window (blue) and the zone with the south
 oriented window (red).\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse5.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse05.png\" width=\"700\"/>
 </p>
 </html>",
 revisions="<html>
@@ -121,6 +121,6 @@ First implementation for the IDEAS crash course.
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
     __Dymola_Commands(file=
-          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse5.mos"
+          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse05.mos"
         "Simulate and plot"));
-end DetailedHouse5;
+end DetailedHouse05;

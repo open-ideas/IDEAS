@@ -1,7 +1,7 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse6
-  "Extension of DetailedHouse5 that adds a heating system"
-  extends DetailedHouse5;
+model DetailedHouse06
+  "Extension of DetailedHouse05 that adds a heating system"
+  extends DetailedHouse05;
   package MediumWater = IDEAS.Media.Water "Water Medium";
 
   IDEAS.Fluid.HeatPumps.ScrollWaterToWater heaPum(
@@ -173,7 +173,7 @@ equation
               86},{134,92}}, color={28,108,200})}), Icon(coordinateSystem(
           extent={{-100,-100},{100,100}}, initialScale=0.1)),
     __Dymola_Commands(file=
-          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse6.mos"
+          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse06.mos"
         "Simulate and plot"),
     experiment(
       StartTime=10000000,
@@ -183,8 +183,8 @@ equation
       __Dymola_Algorithm="Dassl"),
     Documentation(info="<html>
 <p>
-This model extends <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse5\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse5</a> by adding an HVAC system.
+This model extends <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse05\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse05</a> by adding an HVAC system.
 The system consists of a water-water heat pump, radiators, a storage tank, circulation
 pumps and a heat source at a constant temperature of <i>10°C</i> for the heat pump. The model includes constant 
 control setpoints for the heat pump and pumps. An integrator block is incorporated to measure 
@@ -237,7 +237,7 @@ A reference implementation for this example is shown in the figure below.
 </p>
 <p align=\"center\">
 <img alt=\" The schematic of Example 6.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse6_schematic.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse06_schematic.png\" width=\"700\"/>
 </p>
 <p>
 One notable example is that in each fluid loop the <i>absolute</i> pressure of that loop has to be
@@ -253,12 +253,12 @@ the radiator heat flow rates <code>rad.Q_flow</code> and <code>rad1.Q_flow</code
 </p>
 <p align=\"center\">
 <img alt=\" The schematic of Example 6.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse6.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse06.png\" width=\"700\"/>
 </p>
 <p>
 <p align=\"center\">
 <img alt=\" The schematic of Example 6.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse6_bis.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse06_bis.png\" width=\"700\"/>
 </p>
 <p>
 This example illustrates the importance of control, which is currently not modelled. All pumps and the heat
@@ -279,4 +279,4 @@ First implementation for the IDEAS crash course.
 </li>
 </ul>
 </html>"));
-end DetailedHouse6;
+end DetailedHouse06;

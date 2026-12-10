@@ -1,5 +1,5 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse1 "First example model of a one-zone building"
+model DetailedHouse01 "First example model of a one-zone building"
   extends Modelica.Icons.Example;
   package MediumAir = IDEAS.Media.Air "Air medium";
 
@@ -113,7 +113,7 @@ equation
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
     __Dymola_Commands(file=
-          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse1.mos"
+          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse01.mos"
         "Simulate and plot"),
     Documentation(info="<html>
 <p>
@@ -189,7 +189,7 @@ which represents the mean of the air temperature and the mean radiative temperat
 </p>
 <p align=\"center\">
 <img alt=\"Zone temperature as function of time.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse1.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse01.png\" width=\"700\"/>
 </p>
 </html>", revisions="<html>
 <ul>
@@ -205,4 +205,4 @@ First implementation for the IDEAS crash course.
 </li>
 </ul>
 </html>"));
-end DetailedHouse1;
+end DetailedHouse01;

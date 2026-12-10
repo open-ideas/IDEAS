@@ -20,9 +20,9 @@ the use of equations falls outside of the scope of this exercise.
 Firstly, develop a single-zone (office) building using the component models of the IDEAS.Buildings package, 
 then add occupants. Secondly, move to a two-zone (office) building and add a heating system 
 and a ventilation system (including their control).
-This exercise will extend from the single-zone (<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1</a>) or two-zone (<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse5\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse5</a>) model in several steps, adding complexity.
+This exercise will extend from the single-zone (<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01</a>) or two-zone (<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse05\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse05</a>) model in several steps, adding complexity.
 In between each step the user should be able to simulate the model,
 i.e., no errors should be produced and simulation results may be compared.
 </p>
@@ -31,56 +31,56 @@ The model has been created in the following stages:
 </p>
 <ol>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1</a>
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01</a>
 represents a basic building model that includes a single zone, four walls, a window, a floor, and a ceiling
 and serves as a starting model to implement the single-zone <code>DetailedHouse</code> model.
 </li>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse2\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse2</a>
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse02\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse02</a>
 implements solar shading extensions by adding a screen to the window model.
 </li>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse3\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse3</a>
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse03\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse03</a>
 adds continuous occupancy of 1 person and LED lighting for the zone.
 </li>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4</a>
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04</a>
 adds an occupancy schedule that assigns two occupants during office hours and 
 zero otherwise. This schedule will be created using extensions of the IDEAS 
 templates and replaceable models.
 </li>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse5\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse5</a>
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse05\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse05</a>
 This example shows the use of the <code>RectangularZoneTemplate</code> .
 </li>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse6\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse6</a>
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse06\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse06</a>
 adds a heating system. The system consists of a water-water heat pump, radiators, a storage tank, circulation
 pumps, and a low-temperature heat source at constant temperature.
 </li>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse7\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse7</a>
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse07\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse07</a>
 adds a controller that disables the heat pump when the supply water
 temperature exceeds 45◦C.
 </li>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse8\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse8</a>
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse08\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse08</a>
 adds workflow automation, generating a CSV file at a userdefined location that contains data 
 for each of the inputs of the block.
 </li>
 <li>
-<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse9\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse9</a>
-adds a CO2-controlled ventilation system. The occupancy model from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4</a> is added to one zone and a 
+<a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse09\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse09</a>
+adds a CO2-controlled ventilation system. The occupancy model from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04</a> is added to one zone and a 
 fixed occupancy of 1 person to the other zone. The ventilation system
 consists of two fans, two supply and two return air VAVs (Variable Air Volume), a heat recovery unit and an
 outdoor air source. The control consists of PI controllers with a setpoint of 1000 ppm.

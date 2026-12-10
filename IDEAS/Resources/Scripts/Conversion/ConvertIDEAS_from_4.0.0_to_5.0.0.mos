@@ -1,0 +1,26 @@
+// Conversion script for IDEAS library
+//  from: Version 4.0.0
+//  to:   Version 5.0.0
+clear
+
+convertClear();
+
+// Conversion for https://github.com/open-ideas/IDEAS/issues/1512
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse01");
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse2",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse02");
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse3",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse03");
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04");
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse5",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse05");
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse6",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse06");
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse7",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse07");
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse8",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse08");
+convertClass("IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse9",
+             "IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse09");

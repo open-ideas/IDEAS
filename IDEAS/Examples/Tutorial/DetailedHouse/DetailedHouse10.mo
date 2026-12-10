@@ -1,6 +1,6 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
 model DetailedHouse10 "Speeding up the code"
-  extends DetailedHouse9(
+  extends DetailedHouse09(
     pumSec(
       energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
       allowFlowReversal=false,

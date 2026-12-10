@@ -1,6 +1,6 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse7 "Adding a controller"
-  extends DetailedHouse6(heaPum(enable_variable_speed=true));
+model DetailedHouse07 "Adding a controller"
+  extends DetailedHouse06(heaPum(enable_variable_speed=true));
   Modelica.Blocks.Logical.Hysteresis hys(uLow=273.15 + 45, uHigh=273.15 + 50)
     "Hysteresis controller"
     annotation (Placement(transformation(extent={{60,-80},{80,-60}})));
@@ -60,7 +60,7 @@ However, the COP increases to around <i>4-5</i> and the electrical energy use de
 <p align=\"center\">
 <img alt=\"Comparison with (red) and without (blue) control for zone temperature, supply water temperature
 and radiator thermal power.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse7.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse07.png\" width=\"700\"/>
 </p>
 </html>", revisions="<html>
 <ul>
@@ -83,6 +83,6 @@ First implementation for the IDEAS crash course.
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
     __Dymola_Commands(file=
-          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse7.mos"
+          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse07.mos"
         "Simulate and plot"));
-end DetailedHouse7;
+end DetailedHouse07;

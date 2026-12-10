@@ -6,7 +6,7 @@
 - model_name: IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse10
   dymola:
     time_out: 900
-- model_name: IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse9
+- model_name: IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse09
   dymola:
     time_out: 3600
 - model_name: IDEAS.Examples.TwinHouses.BuildingO5_Exp1_1Port

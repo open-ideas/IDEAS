@@ -303,6 +303,17 @@ class Version_x "Version_x"
 </li>
 </ul>
 
+<h4>Backward-incompatible changes</h4>
+<ul>
+<li>
+The models <code>IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse1</code> to
+<code>DetailedHouse9</code> have been renamed to <code>DetailedHouse01</code> to
+<code>DetailedHouse09</code>, so that they are listed in the order of the tutorial.
+For Dymola, the conversion script updates models that use them.<br/>
+This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1512\">#1512</a>.
+</li>
+</ul>
+
 <h4>Detailed release notes</h4>
 <ul>
 <li>

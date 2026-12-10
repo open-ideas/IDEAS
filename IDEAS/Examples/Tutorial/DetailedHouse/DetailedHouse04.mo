@@ -1,6 +1,6 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse4 "Including custom occupant schedule"
-  extends DetailedHouse3(zon(redeclare OccSch occNum(k=2)));
+model DetailedHouse04 "Including custom occupant schedule"
+  extends DetailedHouse03(zon(redeclare OccSch occNum(k=2)));
 protected
   model OccSch "Simple occupancy schedule"
     extends IDEAS.Buildings.Components.Occupants.BaseClasses.PartialOccupants(final useInput=false);
@@ -57,7 +57,7 @@ Note the much more peaked behaviour of the zone temperature during the weekdays 
 </p>
 <p align=\"center\">
 <img alt=\"The operative zone temperature with old (blue) and new (red) occupant model.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse4.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse04.png\" width=\"700\"/>
 </p>
 </html>", revisions="<html>
 <ul>
@@ -79,6 +79,6 @@ First implementation for the IDEAS crash course.
       __Dymola_NumberOfIntervals=5000,
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
-    __Dymola_Commands(file="Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse4.mos"
+    __Dymola_Commands(file="Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse04.mos"
         "Simulate and plot"));
-end DetailedHouse4;
+end DetailedHouse04;

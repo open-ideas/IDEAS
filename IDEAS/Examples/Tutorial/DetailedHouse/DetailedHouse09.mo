@@ -1,6 +1,6 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse9 "Adding CO2-controlled ventilation"
-  extends DetailedHouse7(
+model DetailedHouse09 "Adding CO2-controlled ventilation"
+  extends DetailedHouse07(
     pumSec(nominalValuesDefineDefaultPressureCurve=true),
     pumPri(nominalValuesDefineDefaultPressureCurve=true),
     recZon1(
@@ -141,13 +141,13 @@ equation
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"),
     __Dymola_Commands(file=
-          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse9.mos"
+          "Resources/Scripts/Dymola/Examples/Tutorial/DetailedHouse/DetailedHouse09.mos"
         "Simulate and plot"),
     Documentation(info="<html>
 <p>
 Adding CO<sub>2</sub>-controlled ventilation system. The occupancy model
-from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4</a> is added to one zone and a 
+from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04</a> is added to one zone and a 
 fixed occupancy of 1 person to the other zone. The ventilation system
 consists of two fans, two supply and two return air VAVs (Variable Air Volume), a heat recovery unit and an
 outdoor air source. The control consists of PI controllers with a setpoint of <i>1000 ppm</i>.
@@ -155,8 +155,8 @@ outdoor air source. The control consists of PI controllers with a setpoint of <i
 <h4>Required models</h4>
 <ul>
 <li>
-Custom occupant model from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4</a>
+Custom occupant model from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04</a>
 </li>
 <li>
 <a href=\"modelica://IDEAS.Fluid.Sources.OutsideAir\">
@@ -181,10 +181,10 @@ Modelica.Blocks.Sources.Constant</a>
 </ul>
 <h4>Connection instructions</h4>
 <p>
-This model extends from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse8\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse8</a> where its existing medium declaration is modified to add CO2.
-For one zone, add the occupancy model from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4\">
-IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse4</a>. For the other zone, a fixed occupancy of 1 person is added. 
+This model extends from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse08\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse08</a> where its existing medium declaration is modified to add CO2.
+For one zone, add the occupancy model from <a href=\"modelica://IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04\">
+IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse04</a>. For the other zone, a fixed occupancy of 1 person is added. 
 For making a connection with the outside air <a href=\"modelica://IDEAS.Fluid.Sources.OutsideAir\">
 IDEAS.Fluid.Sources.OutsideAir</a> is used, which is similar to <a href=\"modelica://IDEAS.Fluid.Sources.Boundary_pT\">
 IDEAS.Fluid.Sources.Boundary_pT</a> except that it automatically sets the outdoor dry bulb temperature and humidity.
@@ -204,7 +204,7 @@ and <code>controllerType=PI</code>. The schematic representation of the model is
 </p>
 <p align=\"center\">
 <img alt=\"The schematic of Example 9.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse9_schematic.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse09_schematic.png\" width=\"700\"/>
 </p>
 <h4>Reference result</h4>
 <p>
@@ -214,7 +214,7 @@ concentration when there are no occupants.
 </p>
 <p align=\"center\">
 <img alt=\"The schematic of Example 9.\"
-src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse9.png\" width=\"700\"/>
+src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse09.png\" width=\"700\"/>
 </p>
 </html>", revisions="<html>
 <ul>
@@ -239,4 +239,4 @@ First implementation for the IDEAS crash course.
 </li>
 </ul>
 </html>"));
-end DetailedHouse9;
+end DetailedHouse09;

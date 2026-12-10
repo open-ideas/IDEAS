@@ -1,6 +1,6 @@
 within IDEAS.Examples.Tutorial.DetailedHouse;
-model DetailedHouse8 "JSON writer"
-  extends DetailedHouse7;
+model DetailedHouse08 "JSON writer"
+  extends DetailedHouse07;
   IDEAS.Utilities.IO.Files.JSONWriter jsonWri(
     nin=1,
     fileName="EEl.json",
@@ -62,4 +62,4 @@ First implementation for the IDEAS crash course.
       __Dymola_NumberOfIntervals=5000,
       Tolerance=1e-06,
       __Dymola_Algorithm="Dassl"));
-end DetailedHouse8;
+end DetailedHouse08;
