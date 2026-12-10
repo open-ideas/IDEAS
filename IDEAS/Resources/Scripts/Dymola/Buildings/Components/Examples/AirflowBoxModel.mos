@@ -1,4 +1,4 @@
-simulateModel("IDEAS.Buildings.Components.Examples.AirflowBoxModel", stopTime=3e+06, method="Dassl", tolerance=1e-06, resultFile="AirflowOptions");
+simulateModel("IDEAS.Buildings.Components.Examples.AirflowBoxModel", stopTime=3e+06, method="Dassl", tolerance=1e-06, resultFile="AirflowBoxModel");
 
 createPlot(id=1, position={0, 0, 629, 701}, 
 y={"Energy_Only.BoxModel.airModel.ACH", "Energy_n50Corr.BoxModel.airModel.ACH", "IAQ_1port.BoxModel.airModel.ACH", "IAQ_1port_trickle.BoxModel.airModel.ACH", "IAQ_2Port.BoxModel.airModel.ACH"}, 

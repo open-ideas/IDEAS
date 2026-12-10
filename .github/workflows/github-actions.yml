@@ -28,8 +28,9 @@ jobs:
       - name: Check that packages.toml covers all regression tests
         id: check
         run: python3 IDEAS/Resources/Scripts/tests/check_packages.py --github-output
-      # Fails if a reference result has no regression test, or the other way around
-      - name: Check that regression tests and reference results match
+      # Fails if a .mos file does not test the model with its name, or if regression tests
+      # and reference results do not match one to one
+      - name: Check names of regression tests and their reference results
         run: python3 IDEAS/Resources/Scripts/tests/check_reference_results.py
   test:
     name: Test ${{ matrix.package }}
