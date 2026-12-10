@@ -12,7 +12,6 @@ The testing framework automates the tests using GitHub Actions with a self-hoste
 *blizz* (from *blizzard-the-calculation-wizard*). 
 The tests used to run in Travis, but a major refactoring was implemented in 
 [this PR](https://github.com/open-ideas/IDEAS/pull/1319) to benefit from the free-tier of GitHub Actions.
-The Travis files are still in the library for legacy but may be removed in the near future. 
 
 The core components of the testing framework are:
 - **Dockerfile** (in `IDEAS/Resources/Scripts/tests/`): defines the Docker image with all software dependencies needed 

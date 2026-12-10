@@ -44,25 +44,23 @@ jobs:
         # The packages are listed in IDEAS/Resources/Scripts/tests/packages.toml
         package: ${{ fromJSON(needs.packages.outputs.packages) }}
     steps:
-      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event"
-      - run: echo "🐧 This job is now running on a ${{ runner.os }} server called Blizzard hosted by The SySi team at KU Leuven"
-      - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}"
-      - run: echo "The following commands are used to remove files inside container to ensure cleanup and avoid permission errors"
-      - run: docker stop dymimg > /dev/null 2>&1 || true
-      - run: docker run --name dymimg --detach=true --rm -v /home/UnitTests_IDEAS/actions-runner/_work/IDEAS/IDEAS:/home/developer/IDEAS -w /home/developer/IDEAS -it dymimg
-      - run: docker exec -t dymimg /bin/bash -c "rm -rf IDEAS && exit"
-      - run: docker stop dymimg > /dev/null 2>&1 || true
+      # Files created by the container of the previous run belong to the user of the
+      # container, so they are removed from within a container to avoid permission errors
+      - name: Remove files of the previous run
+        run: |
+          docker stop dymimg > /dev/null 2>&1 || true
+          docker run --name dymimg --detach=true --rm -v "${{ github.workspace }}":/home/developer/IDEAS -w /home/developer/IDEAS -it dymimg > /dev/null
+          docker exec -t dymimg /bin/bash -c "rm -rf IDEAS && exit"
+          docker stop dymimg > /dev/null 2>&1 || true
       # Each matrix job checks out the code itself, so that a run of another
       # pull request in between cannot change the code that is being tested
       - name: Check out repository code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           clean: true
+      # Allow the user of the container to write in the checked out repository
       - name: Change permissions of repository folder
-        run: chmod -R 777 /home/UnitTests_IDEAS/actions-runner/_work
-      - name: List of files in the repository
-        run: |
-          ls ${{ github.workspace }}
+        run: chmod -R 777 "${{ github.workspace }}"
       - name: Run regression tests of ${{ matrix.package }}
         id: tests
         working-directory: IDEAS/Resources/Scripts/tests

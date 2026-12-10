@@ -5,6 +5,9 @@ ROOT ?= $(shell dirname \
   $(shell dirname \
   $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))))))
 
+# Do not print "Entering/Leaving directory" for each recursive make call
+MAKEFLAGS += --no-print-directory
+
 # Local image name and home
 IMG_NAME=dymimg
 IMG_HOME=/home/developer/IDEAS
@@ -48,10 +51,10 @@ run-detached:
 stop:
 	docker stop ${IMG_NAME} > /dev/null 2>&1 || true
 
-# Command to remove potentially missing files in funnel_comp from the default working directory (_work)
+# Stop the container and remove the funnel comparison files of a previous run
 cleanup:
 	make stop
-	rm -rf /home/actions-runner/_work/IDEAS/IDEAS/IDEAS/funnel_comp > /dev/null 2>&1 || true
+	rm -rf ${ROOT}/IDEAS/funnel_comp > /dev/null 2>&1 || true
 
 exec-interactive:
 	docker exec \

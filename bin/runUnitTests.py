@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 #######################################################
 # Script that runs all unit tests or, optionally,
 # only checks the html syntax or the validity of
@@ -87,13 +87,6 @@ def _runUnitTests(batch, tool, package, path, n_pro, show_gui):
     retVal = ut.run()
     return retVal
 
-def _runOpenModelicaUnitTests():
-    import buildingspy.development.regressiontest as u
-    ut = u.Tester()
-    ut.batchMode(batch)
-    ut.test_OpenModelica(cmpl=True, simulate=True,
-                         packages=['Examples'], number=-1)
-
 if __name__ == '__main__':
     import multiprocessing
     import platform
@@ -111,7 +104,7 @@ if __name__ == '__main__':
     unit_test_group.add_argument('-t', "--tool",
                         metavar="dymola",
                         default="dymola",
-                        help="Tool for the regression tests. Set to dymola or jmodelica")
+                        help="Tool for the regression tests, e.g. dymola")
     unit_test_group.add_argument('-s', "--single-package",
                         metavar="Modelica.Package",
                         help="Test only the Modelica package Modelica.Package")
@@ -179,5 +172,3 @@ if __name__ == '__main__':
                            n_pro = args.number_of_processors,
                            show_gui = args.show_gui)
     exit(retVal)
-
-#   _runOpenModelicaUnitTests()
