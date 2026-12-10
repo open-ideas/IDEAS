@@ -9,10 +9,15 @@ annotation (
   versionDate="2025-09-03",
   dateModified="2025-09-03",
   conversion(
- from(version={"0.2"},
-      script="modelica://IDEAS/Resources/Scripts/convertIdeas030to100.mos",
-      to="2.2.1"), from(version="2.2.1", script=
-          "modelica://IDEAS/Resources/Scripts/ConvertFromIDEAS_2.2.1.mos")),
+    from(version="0.3",
+         to="1.0",
+         script="modelica://IDEAS/Resources/Scripts/Conversion/ConvertIDEAS_from_0.3_to_1.0.mos"),
+    from(version="2.2.1",
+         to="3.0.0",
+         script="modelica://IDEAS/Resources/Scripts/Conversion/ConvertIDEAS_from_2.2.1_to_3.0.0.mos"),
+    from(version="4.0.0",
+         to="5.0.0",
+         script="modelica://IDEAS/Resources/Scripts/Conversion/ConvertIDEAS_from_4.0.0_to_5.0.0.mos")),
   Documentation(info="<html>
 <p>
 Licensed by KU Leuven and 3E.
