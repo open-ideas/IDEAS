@@ -1,0 +1,53 @@
+# Packages that are tested in the continuous integration (CI) on GitHub Actions.
+#
+# Each package in `test` runs as a separate job. Every regression test (.mos file in
+# IDEAS/Resources/Scripts/Dymola) must belong to exactly one package in `test` or
+# `exclude`. This is checked by check_packages.py at the start of every CI run, so
+# new packages with tests cannot be forgotten.
+#
+# Run the check locally from the root of the repository with:
+#   python IDEAS/Resources/Scripts/tests/check_packages.py
+
+test = [
+  "IDEAS.Airflow",
+  "IDEAS.BoundaryConditions",
+  "IDEAS.Buildings.Components",
+  "IDEAS.Buildings.Examples",
+  "IDEAS.Buildings.Validation",
+  "IDEAS.Controls",
+  "IDEAS.Electrical",
+  "IDEAS.Examples",
+  "IDEAS.Fluid.Actuators",
+  "IDEAS.Fluid.BaseClasses",
+  "IDEAS.Fluid.CHPs",
+  "IDEAS.Fluid.Chillers",
+  "IDEAS.Fluid.Delays",
+  "IDEAS.Fluid.Examples",
+  "IDEAS.Fluid.FixedResistances",
+  "IDEAS.Fluid.FMI.Adaptors",
+  "IDEAS.Fluid.FMI.Conversion",
+  "IDEAS.Fluid.FMI.Validation",
+  "IDEAS.Fluid.Geothermal",
+  "IDEAS.Fluid.HeatExchangers",
+  "IDEAS.Fluid.HeatPumps",
+  "IDEAS.Fluid.Humidifiers",
+  "IDEAS.Fluid.Interfaces",
+  "IDEAS.Fluid.MassExchangers",
+  "IDEAS.Fluid.MixingVolumes",
+  "IDEAS.Fluid.Movers",
+  "IDEAS.Fluid.PVTCollectors",
+  "IDEAS.Fluid.Sensors",
+  "IDEAS.Fluid.SolarCollectors",
+  "IDEAS.Fluid.Sources",
+  "IDEAS.Fluid.Storage",
+  "IDEAS.Fluid.Taps",
+  "IDEAS.Media",
+  "IDEAS.Templates",
+  "IDEAS.ThermalZones",
+  "IDEAS.Utilities",
+]
+
+# Packages that are deliberately not tested, with the reason.
+[exclude]
+"IDEAS.Fluid.FMI.ExportContainers" = "The Docker image has no zip utility to build FMUs."
+"IDEAS.LIDEAS" = "The models currently fail the model check, see #1512."

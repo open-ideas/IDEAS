@@ -28,11 +28,17 @@ The tests in GitHub Actions are automatically triggered with every push in a pul
 have to do anything to start the tests other than openning a pull request and pushing to its associated branch. 
 Note that the tests will be triggered also for pull requests across forks. 
 
-Two jobs are defined in the `github-actions.yml` file: *build* and *test*. The *build* job simply checks out the 
-repository code. The *test* job goes through each of the library packages in different steps to simulate the models and 
-compare against reference results. 
-Notice that the jobs and steps are defined in the `github-actions.yml` file and that every step explicitly sets 
-`INTERACTIVE=false` to run the tests in 
+Three jobs are defined in the `github-actions.yml` file:
+- *Packages* reads the list of packages to test from `packages.toml` (in `IDEAS/Resources/Scripts/tests/`) and checks 
+with `check_packages.py` that every regression test belongs to exactly one tested or excluded package. 
+When you add a new package with regression tests, add it to `packages.toml`. You can run the check locally with 
+`python IDEAS/Resources/Scripts/tests/check_packages.py` (Python 3.11 or later).
+- *Test* runs one job per package on the private runner, to simulate the models and compare against reference results. 
+A failing package does not stop the other packages. The results, the logs and the funnel comparison files of each 
+package are kept as the artifact `logs-<package>` of the run.
+- *Summary* shows an overview of all packages, with the messages of the failed packages, on the summary page of the run.
+
+Every test job explicitly sets `INTERACTIVE=false` to run the tests in 
 ''batch mode'', that is, no new reference results are generated since we are only interested in checking whether tests 
 pass when running in the server. 
 It is possible to generate new reference results and visually compare trajectories with previous references when running 

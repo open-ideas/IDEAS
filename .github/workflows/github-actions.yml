@@ -9,8 +9,26 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  packages:
+    name: Packages
+    # Runs on a GitHub-hosted runner, as it does not need Dymola
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      packages: ${{ steps.check.outputs.packages }}
+      excluded: ${{ steps.check.outputs.excluded }}
+    steps:
+      - name: Check out the test scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: IDEAS/Resources/Scripts
+      # Fails if a regression test is not part of exactly one package in packages.toml
+      - name: Check that packages.toml covers all regression tests
+        id: check
+        run: python3 IDEAS/Resources/Scripts/tests/check_packages.py --github-output
   test:
     name: Test ${{ matrix.package }}
+    needs: packages
     runs-on: blizz
     timeout-minutes: 60
     strategy:
@@ -18,45 +36,8 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        package:
-          - IDEAS.Airflow
-          - IDEAS.BoundaryConditions
-          - IDEAS.Buildings.Components
-          - IDEAS.Buildings.Examples
-          - IDEAS.Buildings.Validation
-          - IDEAS.Controls
-          - IDEAS.Electrical
-          - IDEAS.Examples
-          - IDEAS.Fluid.Actuators
-          - IDEAS.Fluid.BaseClasses
-          - IDEAS.Fluid.CHPs
-          - IDEAS.Fluid.Chillers
-          - IDEAS.Fluid.Delays
-          - IDEAS.Fluid.Examples
-          - IDEAS.Fluid.FixedResistances
-          # IDEAS.Fluid.FMI.ExportContainers is not tested, as the Docker image has no zip utility to build FMUs
-          - IDEAS.Fluid.FMI.Adaptors
-          - IDEAS.Fluid.FMI.Conversion
-          - IDEAS.Fluid.FMI.Validation
-          - IDEAS.Fluid.Geothermal
-          - IDEAS.Fluid.HeatExchangers
-          - IDEAS.Fluid.HeatPumps
-          - IDEAS.Fluid.Humidifiers
-          - IDEAS.Fluid.Interfaces
-          - IDEAS.Fluid.MassExchangers
-          - IDEAS.Fluid.MixingVolumes
-          - IDEAS.Fluid.Movers
-          - IDEAS.Fluid.PVTCollectors
-          - IDEAS.Fluid.Sensors
-          - IDEAS.Fluid.SolarCollectors
-          - IDEAS.Fluid.Sources
-          - IDEAS.Fluid.Storage
-          - IDEAS.Fluid.Taps
-          # IDEAS.LIDEAS is not tested, as its models currently fail the model check, see #1512
-          - IDEAS.Media
-          - IDEAS.Templates
-          - IDEAS.ThermalZones
-          - IDEAS.Utilities
+        # The packages are listed in IDEAS/Resources/Scripts/tests/packages.toml
+        package: ${{ fromJSON(needs.packages.outputs.packages) }}
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event"
       - run: echo "🐧 This job is now running on a ${{ runner.os }} server called Blizzard hosted by The SySi team at KU Leuven"
@@ -98,9 +79,9 @@ jobs:
           OUTCOME: ${{ steps.tests.outcome }}
           DURATION: ${{ steps.tests.outputs.duration }}
         run: |
-          out=ci-results
-          log="$out/test-output.log"
-          mkdir -p "$out/summary" "$out/logs"
+          out=ci-results/logs
+          log=ci-results/test-output.log
+          mkdir -p "$out"
           # Result of this package, used by the summary job
           warnings=$(sed -nE 's/.*had ([0-9]+) warnings and ([0-9]+) errors.*/\1/p' "$log" 2>/dev/null | tail -1 || true)
           errors=$(sed -nE 's/.*had ([0-9]+) warnings and ([0-9]+) errors.*/\2/p' "$log" 2>/dev/null | tail -1 || true)
@@ -110,21 +91,13 @@ jobs:
             echo "duration=$DURATION"
             echo "warnings=$warnings"
             echo "errors=$errors"
-          } > "$out/summary/$PACKAGE.env"
-          grep -E '^\*\*\* (Error|Warning):' "$log" > "$out/summary/$PACKAGE.messages.txt" 2>/dev/null || true
+          } > "$out/result.env"
+          grep -E '^\*\*\* (Error|Warning):' "$log" > "$out/messages.txt" 2>/dev/null || true
           # Logs of BuildingsPy and Dymola, and funnel comparison files (only kept when tests fail)
-          cp "$log" "$out/logs/" 2>/dev/null || true
-          cp IDEAS/*.log "$out/logs/" 2>/dev/null || true
-          cp -r IDEAS/funnel_comp "$out/logs/" 2>/dev/null || true
-      - name: Upload result for the summary
-        if: ${{ always() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: result-${{ matrix.package }}
-          path: ci-results/summary/
-          retention-days: 7
-          overwrite: true
-      - name: Upload logs and funnel comparison files
+          cp "$log" "$out/" 2>/dev/null || true
+          cp IDEAS/*.log "$out/" 2>/dev/null || true
+          cp -r IDEAS/funnel_comp "$out/" 2>/dev/null || true
+      - name: Upload result, logs and funnel comparison files
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -132,11 +105,10 @@ jobs:
           path: ci-results/logs/
           retention-days: 14
           overwrite: true
-          if-no-files-found: ignore
   summary:
     name: Summary
-    needs: test
-    if: ${{ !cancelled() }}
+    needs: [packages, test]
+    if: ${{ !cancelled() && needs.packages.result == 'success' }}
     # Runs on a GitHub-hosted runner, as it does not need Dymola
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -144,45 +116,54 @@ jobs:
       - name: Download results of all packages
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: result-*
-          merge-multiple: true
+          pattern: logs-*
           path: results
       - name: Write overview to the summary page
         shell: python3 {0}
+        env:
+          PACKAGES: ${{ needs.packages.outputs.packages }}
+          EXCLUDED: ${{ needs.packages.outputs.excluded }}
         run: |
-          import glob, os
+          import json, os
 
           ICONS = {"success": "✅", "failure": "❌", "cancelled": "⏹️", "skipped": "⏭️"}
 
-          def read_result(path):
-              with open(path) as f:
-                  res = dict(l.split("=", 1) for l in f.read().splitlines() if "=" in l)
-              msg_path = path[:-len(".env")] + ".messages.txt"
-              res["messages"] = open(msg_path).read().splitlines() if os.path.exists(msg_path) else []
+          def read_result(package):
+              folder = os.path.join("results", f"logs-{package}")
+              res = {"package": package, "outcome": "missing", "messages": []}
+              if os.path.exists(os.path.join(folder, "result.env")):
+                  with open(os.path.join(folder, "result.env")) as f:
+                      res.update(l.split("=", 1) for l in f.read().splitlines() if "=" in l)
+              if os.path.exists(os.path.join(folder, "messages.txt")):
+                  with open(os.path.join(folder, "messages.txt")) as f:
+                      res["messages"] = f.read().splitlines()
               return res
 
           def duration(seconds):
               return f"{int(seconds) // 60}:{int(seconds) % 60:02d}" if seconds.isdigit() else "–"
 
-          results = [read_result(p) for p in glob.glob("results/*.env")]
-          # Failed packages first, then alphabetically
-          results.sort(key=lambda r: (r.get("outcome") == "success", r.get("package", "")))
-          n_ok = sum(r.get("outcome") == "success" for r in results)
+          results = [read_result(p) for p in json.loads(os.environ["PACKAGES"])]
+          excluded = json.loads(os.environ["EXCLUDED"])
+          # Failed and missing packages first, then alphabetically
+          results.sort(key=lambda r: (r["outcome"] == "success", r["package"]))
+          n_ok = sum(r["outcome"] == "success" for r in results)
+          n_missing = sum(r["outcome"] == "missing" for r in results)
 
           lines = [
               "## Regression tests",
               "",
-              f"**{len(results)} packages: {n_ok} passed, {len(results) - n_ok} failed**",
+              f"**{len(results)} packages: {n_ok} passed, {len(results) - n_ok - n_missing} failed"
+              + (f", {n_missing} without result" if n_missing else "") + "**",
               "",
               "| | Package | Duration (min:s) | Warnings | Errors |",
               "|---|---|---|---|---|",
           ]
           for r in results:
               lines.append(
-                  f"| {ICONS.get(r.get('outcome'), '❔')} | `{r.get('package')}` | {duration(r.get('duration', ''))} "
+                  f"| {ICONS.get(r['outcome'], '❔')} | `{r['package']}` | {duration(r.get('duration', ''))} "
                   f"| {r.get('warnings') or '–'} | {r.get('errors') or '–'} |")
 
-          failed = [r for r in results if r.get("outcome") != "success" and r["messages"]]
+          failed = [r for r in results if r["outcome"] != "success" and r["messages"]]
           if failed:
               lines += ["", "### Messages of failed packages", ""]
               for r in failed:
@@ -191,8 +172,13 @@ jobs:
                   lines += [f"<details><summary><code>{r['package']}</code> ({len(msgs)} messages)</summary>",
                             "", "```", *shown, "```", "", "</details>"]
 
-          lines += ["", "Full logs and funnel comparison files are available as the artifacts "
-                        "`logs-<package>` at the bottom of this page."]
+          if excluded:
+              lines += ["", "### Packages that are not tested", ""]
+              lines += [f"- `{p}`: {reason}" for p, reason in excluded.items()]
+
+          lines += ["", "Results, full logs and funnel comparison files are available as the artifacts "
+                        "`logs-<package>` at the bottom of this page. "
+                        "The tested packages are listed in `IDEAS/Resources/Scripts/tests/packages.toml`."]
 
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write("\n".join(lines) + "\n")
