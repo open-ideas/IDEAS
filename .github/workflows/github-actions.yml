@@ -21,11 +21,16 @@ jobs:
       - name: Check out the test scripts
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sparse-checkout: IDEAS/Resources/Scripts
+          sparse-checkout: |
+            IDEAS/Resources/Scripts
+            IDEAS/Resources/ReferenceResults
       # Fails if a regression test is not part of exactly one package in packages.toml
       - name: Check that packages.toml covers all regression tests
         id: check
         run: python3 IDEAS/Resources/Scripts/tests/check_packages.py --github-output
+      # Fails if a reference result has no regression test
+      - name: Check that all reference results belong to a regression test
+        run: python3 IDEAS/Resources/Scripts/tests/check_reference_results.py
   test:
     name: Test ${{ matrix.package }}
     needs: packages
