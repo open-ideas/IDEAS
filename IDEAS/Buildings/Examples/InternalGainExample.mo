@@ -36,7 +36,7 @@ equation
 <li>
 April 10, 2019 by Filip Jorissen:<br/>
 Corrected molar mass fraction for consistency.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1004>#1004</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1004\">#1004</a>.
 </li>
 <li>
 July 26, 2018 by Filip Jorissen:<br/>

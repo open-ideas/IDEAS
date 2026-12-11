@@ -24,6 +24,7 @@ Model that demonstrates the use of the
 IDEAS.Templates.Heating.IdealRadiatorHeating</a>.
 </p>
 </html>",     revisions="<html>
+<ul>
 <li>
 May 20, 2026 by Anna Dell'Isola:<br/>
 Add replaceable in redeclare. See 

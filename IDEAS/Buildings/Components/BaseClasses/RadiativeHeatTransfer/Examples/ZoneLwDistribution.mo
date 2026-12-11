@@ -96,7 +96,7 @@ First implementation
 </html>", info="<html>
 <p>
 This model is a verification test for model
-<a href=modelica://IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.ZoneLwDistribution>
+<a href=\"modelica://IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.ZoneLwDistribution\">
 IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.ZoneLwDistribution</a>.
 </p>
 <p>
@@ -106,9 +106,9 @@ The emissivity of each surface is one.
 The first surface has a time-varying temperature,
 whereas the five others have a fixed temperature.
 In <code>intHeaRad</code> the five other surfaces are lumped into one surface.
-In <a href=modelica://IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.ZoneLwDistribution>zonLwDist</a>
+In <a href=\"modelica://IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.ZoneLwDistribution\">zonLwDist</a>
 an equivalent radiant star point is used.
-In <a href=modelica://IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.ZoneLwDistributionViewFactor>zonLwVieFac</a>
+In <a href=\"modelica://IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.ZoneLwDistributionViewFactor\">zonLwVieFac</a>
 view factors are computed. 
 All three approaches should give exactly the same result for the given
 geometry and emissivities.

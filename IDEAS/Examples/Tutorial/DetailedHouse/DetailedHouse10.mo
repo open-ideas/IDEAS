@@ -109,15 +109,15 @@ that you are using, including some of the more advanced parameters. To learn mor
 [1, 2, 3].
 </p>
 <h4>References</h4>
-<ol>
+<p>
 [1]  F. Jorissen, M. Wetter, and L. Helsen. <i>Simulation Speed Analysis and Improvements of Modelica Models for Building Energy Simulation</i>. In 11th International Modelica Conference, Paris, 2015. doi: 10.3384/ecp1511859
-</ol>
-<ol>
+</p>
+<p>
 [2]  F. Jorissen, M. Wetter, and L. Helsen. <i>Simplifications for hydronic system models in Modelica</i>. Journal of Building Performance Simulation, 11:6, 639-654, 2018. doi: 10.1080/19401493.2017.1421263
-</ol>
-<ol>
+</p>
+<p>
 [3]  F. Jorissen. <i>Toolchain for Optimal Control and Design of Energy Systems in Buildings</i>. PhD Thesis, KU Leuven, 2018.
-</ol>
+</p>
 </html>", revisions="<html>
 <ul>
 <li>

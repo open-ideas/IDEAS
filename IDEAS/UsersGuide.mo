@@ -7,16 +7,16 @@ class Acknowledgements "Acknowledgements"
   annotation (Documentation(info="<html>
 <p>
 The IDEAS library was originally developed by KU Leuven and 3E, and is currently developed and maintained by the
-<a href=https://www.mech.kuleuven.be/en/tme/research/thermal_systems>Thermal Systems Simulation (The SySi)</a> research group of KU Leuven.
-The library includes significant contributions by the <a href=https://bwk.kuleuven.be/bwf>Building Physics and Sustainable Design Section</a> of KU Leuven,
-the <a href=https://www.ugent.be/ea/architectuur/en/research/research-groups/building-physics>Building Physics Research Group</a> of UGent,
-<a href=https://ibpsa.github.io/project1>IBPSA project 1</a>, <a href=http://www.iea-annex60.org>IEA EBC Annex 60 project</a>,
-and the <a href=https://www.esat.kuleuven.be/electa>Electrical Energy Systems and Applications Section</a> of KU Leuven.
+<a href=\"https://www.mech.kuleuven.be/en/tme/research/thermal_systems\">Thermal Systems Simulation (The SySi)</a> research group of KU Leuven.
+The library includes significant contributions by the <a href=\"https://bwk.kuleuven.be/bwf\">Building Physics and Sustainable Design Section</a> of KU Leuven,
+the <a href=\"https://www.ugent.be/ea/architectuur/en/research/research-groups/building-physics\">Building Physics Research Group</a> of UGent,
+<a href=\"https://ibpsa.github.io/project1\">IBPSA project 1</a>, <a href=\"http://www.iea-annex60.org\">IEA EBC Annex 60 project</a>,
+and the <a href=\"https://www.esat.kuleuven.be/electa\">Electrical Energy Systems and Applications Section</a> of KU Leuven.
 </p>
 <p>
-The IDEAS library extends from the <a href=https://github.com/ibpsa/modelica-ibpsa>Modelica IBPSA library</a> and has a particular focus on the development of detailed building models. 
-It is one of the four sister libraries that extend from the core Modelica IBPSA library, alongside <a href=https://github.com/RWTH-EBC/AixLib>AixLib</a>,
-<a href=https://github.com/lbl-srg/modelica-buildings>Modelica Buildings</a>, and <a href=https://github.com/UdK-VPT/BuildingSystems>BuildingSystems</a>.
+The IDEAS library extends from the <a href=\"https://github.com/ibpsa/modelica-ibpsa\">Modelica IBPSA library</a> and has a particular focus on the development of detailed building models. 
+It is one of the four sister libraries that extend from the core Modelica IBPSA library, alongside <a href=\"https://github.com/RWTH-EBC/AixLib\">AixLib</a>,
+<a href=\"https://github.com/lbl-srg/modelica-buildings\">Modelica Buildings</a>, and <a href=\"https://github.com/UdK-VPT/BuildingSystems\">BuildingSystems</a>.
 </p>
 <h4>Funding</h4>
 <p>
@@ -82,27 +82,27 @@ The KU Leuven Energy Institute (2010-2014), through the PhD scholarships of Rube
 The following people have contributed to the <code>IDEAS</code> code.
 </p>
 <ul>
-<li><a href=https://www.linkedin.com/in/arnoutaertgeerts>Arnout Aertgeerts</a></li>
-<li><a href=https://www.linkedin.com/in/javier-arroyo-bastida>Javier Arroyo</a></li>
-<li><a href=https://www.linkedin.com/in/rubenbaetens>Ruben Baetens</a></li>
-<li><a href=https://www.linkedin.com/in/ian-beausoleil-morrison-0a84131b3>Ian Beausoleil-Morrison</a></li>
-<li><a href=https://www.linkedin.com/in/roel-de-coninck-3647596>Roel De Coninck</a></li>
-<li><a href=https://www.linkedin.com/in/klaas-de-jonge-61917016a>Klaas De Jonge</a></li>
-<li><a href=https://www.linkedin.com/in/annadellisola>Anna Dell'Isola</a></li>
-<li><a href=https://www.linkedin.com/in/louis-hermans-850317154>Louis Hermans</a></li>
-<li><a href=https://www.linkedin.com/in/jelger-jansen>Jelger Jansen</a></li>
-<li><a href=https://www.linkedin.com/in/filip-jorissen-19a26437>Filip Jorissen</a></li>
-<li><a href=https://www.linkedin.com/in/lone-meertens-21678b214>Lone Meertens</a></li>
-<li><a href=https://www.linkedin.com/in/damien-picard-5ab507139>Damien Picard</a></li>
-<li><a href=https://www.linkedin.com/in/glennreynders>Glenn Reynders</a></li>
-<li><a href=https://www.linkedin.com/in/juanvanroy>Juan van Roy</a></li>
-<li><a href=https://www.linkedin.com/in/bverbruggen>Bart Verbruggen</a></li>
-<li><a href=https://www.linkedin.com/in/lucas-verleyen>Lucas Verleyen</a></li>
+<li><a href=\"https://www.linkedin.com/in/arnoutaertgeerts\">Arnout Aertgeerts</a></li>
+<li><a href=\"https://www.linkedin.com/in/javier-arroyo-bastida\">Javier Arroyo</a></li>
+<li><a href=\"https://www.linkedin.com/in/rubenbaetens\">Ruben Baetens</a></li>
+<li><a href=\"https://www.linkedin.com/in/ian-beausoleil-morrison-0a84131b3\">Ian Beausoleil-Morrison</a></li>
+<li><a href=\"https://www.linkedin.com/in/roel-de-coninck-3647596\">Roel De Coninck</a></li>
+<li><a href=\"https://www.linkedin.com/in/klaas-de-jonge-61917016a\">Klaas De Jonge</a></li>
+<li><a href=\"https://www.linkedin.com/in/annadellisola\">Anna Dell'Isola</a></li>
+<li><a href=\"https://www.linkedin.com/in/louis-hermans-850317154\">Louis Hermans</a></li>
+<li><a href=\"https://www.linkedin.com/in/jelger-jansen\">Jelger Jansen</a></li>
+<li><a href=\"https://www.linkedin.com/in/filip-jorissen-19a26437\">Filip Jorissen</a></li>
+<li><a href=\"https://www.linkedin.com/in/lone-meertens-21678b214\">Lone Meertens</a></li>
+<li><a href=\"https://www.linkedin.com/in/damien-picard-5ab507139\">Damien Picard</a></li>
+<li><a href=\"https://www.linkedin.com/in/glennreynders\">Glenn Reynders</a></li>
+<li><a href=\"https://www.linkedin.com/in/juanvanroy\">Juan van Roy</a></li>
+<li><a href=\"https://www.linkedin.com/in/bverbruggen\">Bart Verbruggen</a></li>
+<li><a href=\"https://www.linkedin.com/in/lucas-verleyen\">Lucas Verleyen</a></li>
 </ul>
 <p>
 Furthermore, a large part of the code was originally developed within
-the <a href=http://www.iea-annex60.org>IEA EBC Annex 60 project</a>,
-which has been continued as <a href=https://ibpsa.github.io/project1>IBPSA project 1</a>. 
+the <a href=\"http://www.iea-annex60.org\">IEA EBC Annex 60 project</a>,
+which has been continued as <a href=\"https://ibpsa.github.io/project1\">IBPSA project 1</a>. 
 Many people have contributed to these projects.
 </p>
 </html>"));
@@ -184,7 +184,7 @@ Note: The license is a revised 3 clause BSD license with an ADDED paragraph
 at the end that makes it easy to accept improvements.
 </p>
 <p>
-<i>This is a copy of the license in <a href=https://github.com/open-ideas/IDEAS/blob/master/IDEAS/legal.html>IDEAS/legal.html</a>.</i>
+<i>This is a copy of the license in <a href=\"https://github.com/open-ideas/IDEAS/blob/master/IDEAS/legal.html\">IDEAS/legal.html</a>.</i>
 </p>
 
 </html>"));
@@ -267,7 +267,7 @@ M. Wetter, M. Fuchs, P. Grozman, L. Helsen, F. Jorissen, M. Lauster, M. Dirk, C.
 F. Jorissen, L. Helsen, and M. Wetter,
 \"<a href=\"https://doi.org/10.3384/ecp1511859\">Simulation Speed Analysis and Improvements of Modelica Models for Building Energy Simulation</a>\",
 <i>In Proceedings of the 11th International Modelica Conference</i>, Paris France, 118:6, pp. 59&ndash;69, 2015.
-
+</li>
 <li>
 D. Picard, F. Jorissen, and L. Helsen,
 \"<a href=\"https://doi.org/10.3384/ecp1511851\">Methodology for Obtaining Linear State Space Building Energy Simulation Models</a>\",
@@ -315,10 +315,6 @@ This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1512\">#1512</a
 </ul>
 
 <h4>Detailed release notes</h4>
-<ul>
-<li>
-</li>
-</ul>
 </html>"));
 end Version_x;
 
@@ -356,7 +352,6 @@ including an extensive documentation and validation.
 
 <h4>Detailed release notes</h4>
 <ul>
-<li>
 <li>
 Merged latest version of IBPSA library has been merged (commit b6cff3bfe523804f88615c885326b244ba2d923a).
 </li>
@@ -451,7 +446,7 @@ Updated view factor asserts in
 to guard against non-physical geometries.
 </li>
 <li>
-Added <code>T_start_ground</code> parameter to the <IDEAS.Buildings.Components.SlabOnGround</code> model.
+Added <code>T_start_ground</code> parameter to the <code>IDEAS.Buildings.Components.SlabOnGround</code> model.
 </li>
 <li>
 Revised the DHW tap model (<code>IDEAS.Fluid.Taps</code>).
@@ -526,7 +521,7 @@ An update of IBPSA models to commit f36e99e064c162dc9772137e7d9990f52b6f59c9.
 <li>
 Support for Dymola 2022x.</li>
 <li>
-An update of the default weather file (see <a href=https://github.com/open-ideas/IDEAS/issues/1239>#1239</a>).
+An update of the default weather file (see <a href=\"https://github.com/open-ideas/IDEAS/issues/1239\">#1239</a>).
 </li>
 <li>
 An update of the README.md on the front page of GitHub.
@@ -1176,7 +1171,7 @@ end ReleaseNotes;
 
 annotation (DocumentationClass=true, Documentation(info="<html>
 <div align=\"center\">
-<img height=\"100\" src=\"modelica://IDEAS/Resources/Images/IDEAS-logo-light.png\"/>
+<img height=\"100\" alt=\"IDEAS logo\" src=\"modelica://IDEAS/Resources/Images/IDEAS-logo-light.png\"/>
 </div>
 <p>
 <span style=\"font-family: Courier New;\">IDEAS</span> is a Modelica library for 

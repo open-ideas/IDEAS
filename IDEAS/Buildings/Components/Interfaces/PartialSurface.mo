@@ -305,6 +305,7 @@ November 7, 2024, by Anna Dell'Isola and Jelger Jansen:<br/>
 Add variable <code>TRefZon</code> to be used when calculating <code>QTra_design</code>.
 See <a href=\"https://github.com/open-ideas/IDEAS/issues/1337\">#1337</a>
 </li>
+<li>
 October 30, 2024, by Klaas De Jonge and Filip Jorissen:<br/>
 Additions for supporting interzonal airflow: use of crackoroperabledoor model, default column height implementation for stack-effect.
 </li>
@@ -339,16 +340,16 @@ Extended documentation.
 <li>
 March 21, 2017, by Filip Jorissen:<br/>
 Changed bus declarations for JModelica compatibility.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/559>#559</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/559\">#559</a>.
 </li>
 <li>
 January 10, 2017, by Filip Jorissen:<br/>
 Declared parameter <code>A</code> instead of using
 <code>AWall</code> in 
-<a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface>
+<a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface\">
 IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface</a>.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/609>#609</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/609\">#609</a>.
 </li>
 <li>
 November 15, 2016, by Filip Jorissen:<br/>
@@ -386,8 +387,8 @@ Mass exchange (moisture) is not modelled.
 <p>
 Parameters <code>inc</code> and <code>azi</code> may be
 used to specify the inclination and azimuth/tilt angle of the surface.
-Variables in <a href=modelica://IDEAS.Types.Azimuth>IDEAS.Types.Azimuth</a>
-and <a href=modelica://IDEAS.Types.Tilt>IDEAS.Types.Tilt</a>
+Variables in <a href=\"modelica://IDEAS.Types.Azimuth\">IDEAS.Types.Azimuth</a>
+and <a href=\"modelica://IDEAS.Types.Tilt\">IDEAS.Types.Tilt</a>
 may be used for this purpose or custom variables may be defined.
 Numerical values can be used directly. 
 Azimuth angles should be in radians relative to the south orientation, clockwise.

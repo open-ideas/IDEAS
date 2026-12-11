@@ -58,26 +58,26 @@ No longer using connector and initial equation for <code>epsSw</code>.
 <li>
 April 29, 2020, by Filip Jorissen:<br/>
 Added <code>getInstanceName()</code> in assert. 
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/1133>#1133</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/1133\">#1133</a>.
 </li>
 <li>
 June 27, 2018, by Filip Jorissen:<br/>
 Added check to avoid <code>energyDynamics=SteadyState</code>. 
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/856>#856</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/856\">#856</a>.
 </li>
 <li>
 March 21, 2017, by Filip Jorissen:<br/>
 Changed conservation of energy implementation for JModelica compatibility.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/559>#559</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/559\">#559</a>.
 </li>
 <li>
 January 10, 2017, by Filip Jorissen:<br/>
 Removed
 <code>AWall</code>  and declared <code>A</code> in 
-<a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialSurface>
+<a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialSurface\">
 IDEAS.Buildings.Components.Interfaces.PartialSurface</a>.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/609>#609</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/609\">#609</a>.
 </li>
 <li>
 November 15, 2016, by Filip Jorissen:<br/>
@@ -95,7 +95,7 @@ First implementation.
 </html>", info="<html>
 <p>
 This model extends 
-<a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialSurface>IDEAS.Buildings.Components.Interfaces.PartialSurface</a>
+<a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialSurface\">IDEAS.Buildings.Components.Interfaces.PartialSurface</a>
 with parameters that are typical for opaque surfaces, i.e. all surfaces except windows.
 </p>
 </html>"));

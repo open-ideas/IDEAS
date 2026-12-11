@@ -120,7 +120,7 @@ Medium declaration in surfaces and replaceable medium
 <li>
 April 26, 2024 by Jelger Jansen:<br/>
 Set parameter <code>ignAss</code> to ignore view factor assert.
-This is for <a href=https://github.com/open-ideas/IDEAS/issues/1272>#1272</a>.
+This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1272\">#1272</a>.
 </li>  
 <li>
 January 2, 2017 by Filip Jorissen:<br/>

@@ -424,34 +424,34 @@ Madison, 2007.
 <li>
 August 12, 2025, by Jelger Jansen:<br/>
 Fix correction term and wrong asserts and update documentation.<br/>
-See <a href=https://github.com/open-ideas/IDEAS/issues/1381>#1381</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1381\">#1381</a>.
 </li>
 <li>
 March 20, 2020 by Filip Jorissen:<br/>
 Fixed inconsistency in the mass computation of the MixingVolume.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1116>#1116</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1116\">#1116</a>.
 </li>
 <li>
 January 31, 2020 by Filip Jorissen:<br/>
 Propagated <code>allowFlowReversal</code> in <code>TemperatureTwoPort</code> sensor. 
-See <a href=https://github.com/open-ideas/IDEAS/issues/1105>#1105</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1105\">#1105</a>.
 </li>
 <li>
 October 19, 2019 by Filip Jorissen:<br/>
 Removed discretization assert since we limit the heat flow rate to physically
 realistic values already using a limit on <code>G_t</code>. 
 Revised documentation.
-See <a href=https://github.com/open-ideas/IDEAS/issues/863>#863</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/863\">#863</a>.
 </li>
 <li>
 October 18, 2019 by Filip Jorissen:<br/>
 Using <code>TemperatureTwoPort</code> sensor. 
-See <a href=https://github.com/open-ideas/IDEAS/issues/1081>#1081</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1081\">#1081</a>.
 </li>
 <li>
 October 13, 2019 by Filip Jorissen:<br/>
 Bugfix for division by zero when <code>dp_nominal=0</code>,
-See <a href=https://github.com/open-ideas/IDEAS/issues/1031>#1031</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1031\">#1031</a>.
 </li>
 <li>
 August 14, 2019 by Iago Cupeiro:<br/>
@@ -460,27 +460,27 @@ Added output that computes the total TABS heat flow of the <code>EmbeddedPipe</c
 <li>
 April 16, 2019 by Filip Jorissen:<br/>
 Added checks for flow reversal.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1006>#1006</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1006\">#1006</a>.
 </li>
 <li>
 April 16, 2019 by Filip Jorissen:<br/>
 Removed <code>computeFlowResistance=false</code> 
 since this parameter was hidden in the advanced tab
 and this setting can easily lead to singularities.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1014>#1014</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1014\">#1014</a>.
 </li>
 <li>
 June 21, 2018 by Filip Jorissen:<br/>
 Set <code>final alpha=0</code> in <code>prescribedHeatFlow</code>
 to avoid large algebraic loops in specific cases.
-See <a href=https://github.com/open-ideas/IDEAS/issues/852>#852</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/852\">#852</a>.
 </li>
 <li>
 April 26, 2017 by Filip Jorissen:<br/>
 Removed <code>useSimplifiedRt</code> parameter
 since this leads to a violation of the second 
 law for small flow rates.
-See <a href=https://github.com/open-ideas/IDEAS/issues/717>#717</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/717\">#717</a>.
 </li>
 <li>
 November, 2015, by Filip Jorissen:<br/>

@@ -200,6 +200,7 @@ revisions="<html>
 September 14, 2026, by Klaas De Jonge:<br/>
 Get outdoor air concentration from the siminfomanager if this functionality is used in sim.<br/>
 Change aR angle wrapping.
+</li>
 <li>
 August 18, 2025, by Klaas De Jonge:<br/>
 refactored embedded windPressureProfile function to receive support points and derivatives as fixed parameters 

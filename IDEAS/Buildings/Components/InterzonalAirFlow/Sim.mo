@@ -48,9 +48,6 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/796\">#796</a>.
 </li>
 </ul>
 </html>", info="<html>
-<p>
-
-</p>
 </html>"), Icon(graphics={
         Rectangle(
           extent={{-70,40},{-100,0}},

@@ -350,7 +350,7 @@ to avoid very small flow rates when no heat is demanded by the zones")}),
     Documentation(info="<html>
 <p>
 This example demonstrates the use of 
-<a href=modelica://IDEAS.Airflow.AHU.Adsolair58HeaCoi>IDEAS.Airflow.AHU.Adsolair58HeaCoi</a>
+<a href=\"modelica://IDEAS.Airflow.AHU.Adsolair58HeaCoi\">IDEAS.Airflow.AHU.Adsolair58HeaCoi</a>
 in a bigger system.
 Four buildings are heated using warm air from an Adsolair ventilation unit 
 with a heating coil. Heat is provided by a furance. An external pump and three way valve

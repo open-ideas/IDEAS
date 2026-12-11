@@ -89,7 +89,7 @@ reasonable bounds for large and very small flow rates.
 <li>
 April 26, 2017 by Filip Jorissen:<br/>
 Revised implementation for
-<a href=https://github.com/open-ideas/IDEAS/issues/717>#717</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/717\">#717</a>.
 </li>
 </ul>
 </html>"));

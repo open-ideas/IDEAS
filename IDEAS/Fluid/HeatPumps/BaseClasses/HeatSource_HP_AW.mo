@@ -341,7 +341,6 @@ Model use
 This model is used in the <a href=\"Modelica://IDEAS.Fluid.HeatPumps.HP_AirWater_TSet\"> IDEAS.Fluid.HeatPumps.HP_AirWater_TSet</a> model.
 If a different heat pump is to be simulated, copy this model and adapt the interpolation tables.
 </p>
-<h4>
 </html>", revisions="<html>
 <ul>
 <li>

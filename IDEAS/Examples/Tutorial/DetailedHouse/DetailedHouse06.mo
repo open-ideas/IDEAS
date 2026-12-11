@@ -255,7 +255,6 @@ the radiator heat flow rates <code>rad.Q_flow</code> and <code>rad1.Q_flow</code
 <img alt=\" The schematic of Example 6.\"
 src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse06.png\" width=\"700\"/>
 </p>
-<p>
 <p align=\"center\">
 <img alt=\" The schematic of Example 6.\"
 src=\"modelica://IDEAS/Resources/Images/Examples/Tutorial/DetailedHouse/DetailedHouse06_bis.png\" width=\"700\"/>

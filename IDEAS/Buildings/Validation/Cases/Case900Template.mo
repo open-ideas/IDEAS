@@ -44,7 +44,7 @@ model Case900Template "Case 900 implementation using template"
 November 18, 2020 by Filip Jorissen:<br/>
 Revised n50 value such that it cancels out <code>n50toAch</code>.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/1081>#1081</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1081\">#1081</a>.
 </li>
 <li>
 March 26, 2018 by Filip Jorissen:<br/>

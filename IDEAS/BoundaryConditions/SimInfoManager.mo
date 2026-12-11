@@ -189,7 +189,7 @@ This is taken into account by the wind speed modifier coefficient <i>C<sub>s</su
 which is calculated as [CONTAM2020]:
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-  C<sub>s</sub> =  A<sub>0</sub><sup>2</sup> &#183; (H/H<sub>ref</sub>)<sup>2a</sup></span>
+  C<sub>s</sub> =  A<sub>0</sub><sup>2</sup> &#183; (H/H<sub>ref</sub>)<sup>2a</sup>
 </p>
 <p>
 where <i>H</i> is the building height,
@@ -205,7 +205,7 @@ instead of the coefficient <i>A<sub>0</sub></i>.
 However, the latter can be calculated from the former as [CONTAM2020]:
 </p>
 <p align=\"center\" style=\"font-style:italic;\">
-  A<sub>0</sub> = (&delta;<sub>ref</sub>/H<sub>ref</sub>)<sup>a<sub>ref</sub></sup> &#183; (H<sub>ref</sub>/&delta;)<sup>a<sub>ref</sub></sup></span>
+  A<sub>0</sub> = (&delta;<sub>ref</sub>/H<sub>ref</sub>)<sup>a<sub>ref</sub></sup> &#183; (H<sub>ref</sub>/&delta;)<sup>a<sub>ref</sub></sup>
 </p>
 <p>
 where <i>&delta;<sub>ref</sub>, H<sub>ref</sub>, and a<sub>ref</sub></i> are the
@@ -261,7 +261,7 @@ Atlanta: American Society of Heating, Refrigerating and Air-Conditioning Enginee
 </p>
 <p>
 [CONTAM2020]<br/>
-W. Stuart Dols and Brian J. Polidoro.<br.>
+W. Stuart Dols and Brian J. Polidoro.<br/>
 CONTAM User Guide and Program Documentation: Version 3.4.<br/>
 Washington, DC: US Department of Commerce, National Institute of Standards and Technology, 2015.<br/>
 <a href=\"https://doi.org/10.6028/NIST.TN.1887r1\">doi:10.6028/NIST.TN.1887r1</a>.

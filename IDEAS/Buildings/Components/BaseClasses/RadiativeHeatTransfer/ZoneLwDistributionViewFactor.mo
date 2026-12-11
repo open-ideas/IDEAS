@@ -319,12 +319,12 @@ Verification test in IDEAS.Buildings.Validation.Tests.ViewFactorVerification.
 <li>
 May 20, 2026 by Anna Dell'Isola:<br/>
 Add noEvent in conditional expressions. See issue  
-<a href=https://github.com/open-ideas/IDEAS/issues/1490>#1490</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1490\">#1490</a>.
 </li>
 <li>
 January 19, 2017 by Filip Jorissen:<br/>
 Updated icon for issue
-<a href=https://github.com/open-ideas/IDEAS/issues/641>#641
+<a href=\"https://github.com/open-ideas/IDEAS/issues/641\">#641
 </a>.
 </li>
 <li>

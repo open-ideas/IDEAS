@@ -25,7 +25,7 @@ equation
 <li>
 December 11, 2019, by Filip Jorissen:<br/>
 Revised error bounds for
-issue <a href=https://github.com/open-ideas/IDEAS/issues/1089>#1089</a>.
+issue <a href=\"https://github.com/open-ideas/IDEAS/issues/1089\">#1089</a>.
 </li>
 <li>
 May 15, 2018 by Damien Picard: <br/>

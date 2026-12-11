@@ -332,7 +332,7 @@ March 17, 2020 by Filip Jorissen:<br/>
 Revised fluid port connections to use <code>ports</code> instead 
 of <code>port_a</code> and <code>port_b</code>.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/1029>#1029</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1029\">#1029</a>.
 </li>
 <li>
 October 26, 2018, by Filip Jorissen:<br/>

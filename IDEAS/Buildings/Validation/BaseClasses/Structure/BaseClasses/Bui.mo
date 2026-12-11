@@ -96,20 +96,20 @@ To be extended in other models.
 November 18, 2020 by Filip Jorissen:<br/>
 Revised n50 value such that it cancels out <code>n50toAch</code>.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/1081>#1081</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1081\">#1081</a>.
 </li>
 <li>
 March 17, 2020 by Filip Jorissen:<br/>
 Revised fluid port connections to use <code>ports</code> instead 
 of <code>port_a</code> and <code>port_b</code>.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/1029>#1029</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1029\">#1029</a>.
 </li>
 <li>
 March 8, 2017 by Filip Jorissen:<br/>
 Added angle for offsetting building rotation.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/689>#689</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/689\">#689</a>.
 </li>
 <li>
 July 19, 2016 by Filip Jorissen:<br/>

@@ -202,30 +202,30 @@ It may be used when the initial equation that computes the view factors does not
 <li>
 April 26, 2024 by Jelger Jansen:<br/>
 Improved asserts when view factor computation returns odd results.
-This is for <a href=https://github.com/open-ideas/IDEAS/issues/1272>#1272</a>.
+This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1272\">#1272</a>.
 </li>
 <li>
 February 18, 2020 by Filip Jorissen:<br/>
 Improved warning when view factor computation returns odd results.
 See issue 
-<a href=https://github.com/open-ideas/IDEAS/issues/1109>#1109</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1109\">#1109</a>.
 </li>
 <li>
 February 1, 2017 by Filip Jorissen:<br/>
 Added option for disabling new view factor computation.
 See issue 
-<a href=https://github.com/open-ideas/IDEAS/issues/663>#663</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/663\">#663</a>.
 </li>
 <li>
 January 20, 2017 by Filip Jorissen:<br/>
 Changed view factor implementation.
 See issue 
-<a href=https://github.com/open-ideas/IDEAS/issues/643>#643</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/643\">#643</a>.
 </li>
 <li>
 January 19, 2017 by Filip Jorissen:<br/>
 Updated icon for issue
-<a href=https://github.com/open-ideas/IDEAS/issues/641>#641
+<a href=\"https://github.com/open-ideas/IDEAS/issues/641\">#641
 </a>.
 </li>
 <li>

@@ -679,12 +679,12 @@ Added button to select the weather file graphically.
 <li>
 January 25, 2019 by Filip Jorissen:<br/>
 Corrected molar mass fraction for consistency.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1004>#1004</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1004\">#1004</a>.
 </li>
 <li>
 April 10, 2019 by Filip Jorissen:<br/>
 Avoided redundant consistent initial equation for <code>Etot</code>.
-See <a href=https://github.com/open-ideas/IDEAS/issues/971>#971</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/971\">#971</a>.
 </li>
 <li>
 July 27, 2018 by Filip Jorissen:<br/>
@@ -713,12 +713,12 @@ and incorrectly formatted paths.
 <li>
 June 11, 2018, by Filip Jorissen:<br/>
 Changed table name of TMY3 file from 'data' to IBPSA final default 'tab1'
-for issue <a href=https://github.com/open-ideas/IDEAS/issues/808>#808</a>.
+for issue <a href=\"https://github.com/open-ideas/IDEAS/issues/808\">#808</a>.
 </li>
 <li>
 June 8, 2018, by Filip Jorissen:<br/>
 Moved input TMY3 file.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/821>#821</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/821\">#821</a>.
 </li>
 <li>
 June 7, 2018 by Filip Jorissen:<br/>
@@ -730,12 +730,12 @@ This is for
 <li>
 March 27, 2018, by Filip Jorissen:<br/>
 Added relative humidity to weather bus.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/780>#780</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/780\">#780</a>.
 </li>
 <li>
 January 26, 2018, by Filip Jorissen:<br/>
 Added floor orientation to set of precomputed boundary conditions.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/764>#764</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/764\">#764</a>.
 </li>
 <li>
 January 21, 2018 by Filip Jorissen:<br/>
@@ -746,7 +746,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/753\">
 <li>
 March 21, 2017, by Filip Jorissen:<br/>
 Changed linearisation implementation for JModelica compatibility.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/559>#559</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/559\">#559</a>.
 </li>
 <li>
 January 10, 2017 by Filip Jorissen:<br/>
@@ -754,7 +754,7 @@ Set <code>linExtRad = false</code>
 and added new parameter <code>linExtRadWin = true</code>
 since only for windows is it necessary that
 <code>linExtRad</code> is true.
-See <a href=https://github.com/open-ideas/IDEAS/issues/615>#615</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/615\">#615</a>.
 </li>
 <li>
 September 22, 2016 by Filip Jorissen:<br/>

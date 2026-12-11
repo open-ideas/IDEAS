@@ -238,7 +238,7 @@ it can not be configured to be an operable.
 </li>
 </ul>
 <p>
-for <code>interZonalAirFlowType=<code><b><code>TwoPort</code></b>
+for <code>interZonalAirFlowType</code>=<b><code>TwoPort</code></b>
 </p>
 <ul>
 <li>
@@ -276,7 +276,7 @@ February 4, 2025, by Jelger Jansen:<br>
 Added <code>Modelica.Units.</code> 
 to one or multiple parameter(s) due to the removal of 
 <code>import</code> in IDEAS/package.mo. 
-See <a href=\"\\\"https://github.com/open-ideas/IDEAS/issues/1415\\\"\">#1415</a> . 
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1415\">#1415</a> . 
 </li>
 <li>
 January 30, 2025, by Klaas De Jonge:<br>

@@ -208,7 +208,7 @@ equation
 BESTEST implementation of IDEAS. 
 This model generates the results in the figures below, which has last been updated on December 16, 2019 for IDEAS 2.1. 
 Reference results are from the 
-<a href=https://energyplus.net/sites/all/modules/custom/nrel_custom/eplus_files/current_testing_reports/ASHRAE140-Envelope-8.3.0-b45b06b780.pdf>
+<a href=\"https://energyplus.net/sites/all/modules/custom/nrel_custom/eplus_files/current_testing_reports/ASHRAE140-Envelope-8.3.0-b45b06b780.pdf\">
 EnergyPlus website</a>.
 </p>
 <p>

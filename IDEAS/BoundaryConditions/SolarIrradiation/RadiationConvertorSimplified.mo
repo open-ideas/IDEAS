@@ -157,7 +157,7 @@ solar irradiation measurements from the east, south and west oriented sensors.
 <p>
 This model is an approximation. 
 A more accurate implementation, which inverts the Perez model, can be found in 
-<a href=modelica://IDEAS.Examples.TwinHouses.BaseClasses.RadiationConvertorPerez>
+<a href=\"modelica://IDEAS.Examples.TwinHouses.BaseClasses.RadiationConvertorPerez\">
 IDEAS.Examples.TwinHouses.BaseClasses.RadiationConvertorPerez</a>. 
 However the algebraic loop in this model does not always have a solution.
 </p>

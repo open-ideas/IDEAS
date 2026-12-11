@@ -469,7 +469,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/1254\">
 <li>
 April 7, 2020, by Filip Jorissen:<br/>
 Replaced thermal resistor by thermal conductor to avoid division.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1129>#1129</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1129\">#1129</a>.
 </li>
 <li>
 October 1, 2019, by Filip Jorissen:<br/>

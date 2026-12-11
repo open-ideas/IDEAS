@@ -310,7 +310,7 @@ This Medium generates fewer algebraic loops in JModelica.
 <li>
 February 17, 2020, by Filip Jorissen:<br/>
 Bugfix in <code>cv_const</code>. 
-See <a href=https://github.com/open-ideas/IDEAS/issues/1107>#1107</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1107\">#1107</a>.
 </li>
 <li>
 May 23, 2018, by Filip Jorissen:<br/>

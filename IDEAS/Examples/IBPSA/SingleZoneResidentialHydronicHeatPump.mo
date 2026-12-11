@@ -553,11 +553,10 @@ is working.
 <br>
 </p>
 
-</p>
-<p align=\"center\">
+<figure style=\"text-align:center;\">
 <img src=\"modelica://IDEAS/Resources/Images/Examples/IBPSA/SingleZoneResidentialHydronicHeatPump_Schematic.png\" alt=\"image\"/>
 <figcaption><small>Figure 1: System schematic.</small></figcaption>
-</p>
+</figure>
 
 <p>
 <br>
@@ -625,17 +624,15 @@ is depicted as controller C2 in Figure 1.
 <br>
 </p>
 
-</p>
-<p align=\"center\">
+<figure style=\"text-align:center;\">
 <img src=\"modelica://IDEAS/Resources/Images/Examples/IBPSA/SingleZoneResidentialHydronicHeatPump_C1.png\" alt=\"image\"/>
 <figcaption><small>Figure 2: Controller C1.</small></figcaption>
-</p>
+</figure>
 
 <p>
 <br>
 </p>
 
-</p>
 <h3>Model IO's</h3>
 <h4>Inputs</h4>
 <p>The model inputs are: </p>
@@ -797,38 +794,40 @@ Fixed air infiltration corresponding to an n50 value of 10 is modelled.
 <p>
 The <b>Peak Heat Day</b> (specifier for <code>/scenario</code> API is <code>'peak_heat_day'</code>) period is:
 <ul>
+<li>
 This testing time period is a two-week test with one-week warmup period utilizing
 baseline control.  The two-week period is centered on the day with the
 maximum 15-minute system heating load in the year.
-</ul>
-<ul>
+</li>
+<li>
 Start Time: Day 16.
-</ul>
-<ul>
+</li>
+<li>
 End Time: Day 30.
+</li>
 </ul>
-</p>
 <p>
 The <b>Typical Heat Day</b> (specifier for <code>/scenario</code> API is <code>'typical_heat_day'</code>) period is:
 <ul>
+<li>
 This testing time period is a two-week test with one-week warmup period utilizing
 baseline control.  The two-week period is centered on the day with 
 the maximum 15-minute system heating load that is closest from below to the
 median of all 15-minute maximum heating loads of all days in the year.
-</ul>
-<ul>
+</li>
+<li>
 Start Time: Day 108.
-</ul>
-<ul>
+</li>
+<li>
 End Time: Day 122.
+</li>
 </ul>
-</p>
 <h4>Energy Pricing</h4>
 <p>
 All pricing scenarios include the same constant value for transmission fees and taxes
 of each commodity. The used value is the typical price that household users pay 
 for the network, taxes and levies, as calculateed by Eurostat and obtained from: 
-<a href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:52020DC0951&from=EN\">
+<a href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:52020DC0951&amp;from=EN\">
 \"The energy prices and costs in Europe report\"</a>.
 For the assumed location of the test case, this value is of
 0.20 EUR/kWh for electricity. 
@@ -836,17 +835,19 @@ For the assumed location of the test case, this value is of
 <p>
 The <b>Constant Electricity Price</b> (specifier for <code>/scenario</code> API is <code>'constant'</code>) profile is:
 <ul>
+<li>
 The constant electricity price scenario uses a constant price of 0.0535 EUR/kWh, 
 as obtained from the &quot;Easy Indexed&quot; deal for electricity (normal rate) in 
 <a href=\"https://www.energyprice.be/products-list/Engie\">
 https://www.energyprice.be/products-list/Engie</a> (accessed on June 2020). 
 Adding up the transmission fees and taxes, the final constant electricity price is
 of 0.2535 EUR/kWh. 
+</li>
 </ul>
-</p>
 <p>
 The <b>Dynamic Electricity Price</b> (specifier for <code>/scenario</code> API is <code>'dynamic'</code>) profile is:
 <ul>
+<li>
 The dynamic electricity price scenario uses a dual rate of 0.0666 EUR/kWh during 
 day time and 0.0383 EUR/kWh during night time, as obtained from the &quot;Easy Indexed&quot; 
 deal for electricity (dual rate) in <a href=\"https://www.energyprice.be/products-list/Engie\">
@@ -855,30 +856,32 @@ The on-peak daily period takes place between 7:00 a.m. and 10:00 p.m.
 The off-peak daily period takes place between 10:00 p.m. and 7:00 a.m. 
 Adding up the transmission fees and taxes, the final dynamic electricity prices are
 of 0.2666 EUR/kWh during on-peak periods and of 0.2383 during off-peak periods. 
+</li>
 </ul>
-</p>
 <p>
 The <b>Highly Dynamic Electricity Price</b> (specifier for <code>/scenario</code> API is <code>'highly_dynamic'</code>) profile is:
 <ul>
+<li>
 The highly dynamic electricity price scenario is based on the the Belgian day-ahead 
 energy prices as determined by the BELPEX wholescale electricity market in the year 2019. 
 Obtained from: <a href=\"https://my.elexys.be/MarketInformation/SpotBelpex.aspx\">
 https://my.elexys.be/MarketInformation/SpotBelpex.aspx</a>.
 Notice that the same constant transmission fees and taxes of 0.20 EUR/kWh are 
 added up on top of these prices. 
+</li>
 </ul>
-</p>
 <h4>Emission Factors</h4>
 <p>
 The <b>Electricity Emissions Factor</b> profile is: 
 <ul>
+<li>
 It is used a constant emission factor for electricity of 0.167 kgCO2/kWh, 
 which is the grid electricity emission factor reported by the Association of Issuing Bodies 
 (AIB) for year 2018. For reference, see: 
 <a href=\"https://www.carbonfootprint.com/docs/2019_06_emissions_factors_sources_for_2019_electricity.pdf\">
 https://www.carbonfootprint.com/docs/2019_06_emissions_factors_sources_for_2019_electricity.pdf</a> 
+</li>
 </ul>
-</p>
 </html>", revisions="<html>
 <ul>
 <li>

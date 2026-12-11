@@ -86,7 +86,7 @@ equation
 <li>
 April 27, 2017, by Filip Jorissen:<br/>
 First implementation.
-See <a href=https://github.com/open-ideas/IDEAS/issues/719>#719</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/719\">#719</a>.
 </li>
 </ul>
 </html>"));

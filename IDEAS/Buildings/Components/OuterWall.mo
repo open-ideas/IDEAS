@@ -282,7 +282,7 @@ simulate a wall or roof between a zone and the outside environment.
 </p>
 <h4>Typical use and important parameters</h4>
 <p>
-See <a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface>
+See <a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface\">
 IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface</a> 
 for equations, options, parameters, validation and dynamics that are common for all surfaces.
 </p>

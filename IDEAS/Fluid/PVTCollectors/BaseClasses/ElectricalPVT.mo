@@ -112,7 +112,6 @@ where:
 <i>eleLosFac</i>: lumped system loss factor
 </li>
 </ul>
-</p>
 <p>
 The PV cell temperature is estimated from the fluid temperature and thermal power density using:
 </p>
@@ -129,7 +128,7 @@ For the mathematical description and visualisation, see <a href='modelica://IDEA
 The electrical submodel includes an overall system loss factor <code>eleLosFac</code>. 
 PVWatts reports a total electrical power loss of 14%, resulting from the following mechanisms:
 </p>
-<table border=\"1\" cellpadding=\"4\">
+<table summary=\"Electrical power loss mechanisms\" border=\"1\" cellpadding=\"4\">
 <tr>
 <th style=\"text-align:left;\">Electrical power loss mechanism</th>
 <th style=\"text-align:center;\">Default value</th>

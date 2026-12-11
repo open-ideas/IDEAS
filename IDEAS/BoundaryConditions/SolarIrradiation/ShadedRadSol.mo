@@ -88,7 +88,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/753\">
 January 20, 2017 by Filip Jorissen:<br/>
 Changed computation of Tenv.
 See issue 
-<a href=https://github.com/open-ideas/IDEAS/issues/623>#623</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/623\">#623</a>.
 </li>
 <li>
 September 22, 2016 by Filip Jorissen:<br/>

@@ -160,7 +160,7 @@ equation
 <li>
 April 27, 2017, by Filip Jorissen:<br/>
 Now extending from interface.
-See <a href=https://github.com/open-ideas/IDEAS/issues/719>#719</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/719\">#719</a>.
 </li>
 <li>
 October 11, 2016, by Filip Jorissen:<br/>
