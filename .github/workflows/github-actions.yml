@@ -32,6 +32,31 @@ jobs:
       # and reference results do not match one to one
       - name: Check names of regression tests and their reference results
         run: python3 IDEAS/Resources/Scripts/tests/check_reference_results.py
+  static-checks:
+    name: Static checks
+    # Runs on a GitHub-hosted runner, in parallel with the tests, as it does not need Dymola
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Same BuildingsPy version as in the Docker image (see IDEAS/Resources/Scripts/tests/Dockerfile)
+      - name: Install tidy and BuildingsPy
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tidy
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q git+https://github.com/lbl-srg/BuildingsPy@50ac74d8e4fd067179bb38bc23140c2c9254c94c
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Check the HTML syntax of the documentation
+        working-directory: IDEAS
+        run: python ../bin/runUnitTests.py --validate-html-only
+      # Fails if BuildingsPy would change a package.order file
+      - name: Check that the package.order files are sorted as BuildingsPy writes them
+        working-directory: IDEAS
+        run: |
+          python -c "import buildingspy.development.refactor as r; r.write_package_order('.', recursive=True)"
+          git diff --exit-code
   test:
     name: Test ${{ matrix.package }}
     needs: packages

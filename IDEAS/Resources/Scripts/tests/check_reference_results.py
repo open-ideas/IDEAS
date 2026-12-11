@@ -16,7 +16,9 @@ This script reports
 - reference results without .mos file, which are never checked (e.g. because the
   test was renamed or removed) and should be removed, and
 - .mos files without reference result, for which the reference result should be
-  generated and committed.
+  generated and committed, and
+- whether the entries in IDEAS/Resources/Scripts/BuildingsPy/conf.yml are sorted by
+  model name, as BuildingsPy otherwise writes a warning, which makes every test fail.
 
 Run from anywhere, e.g. from the root of the repository:
     python IDEAS/Resources/Scripts/tests/check_reference_results.py
@@ -29,6 +31,7 @@ RESOURCES_DIR = Path(__file__).resolve().parents[2]
 REPO_DIR = RESOURCES_DIR.parents[1]
 SCRIPTS_DIR = RESOURCES_DIR / "Scripts" / "Dymola"
 REFERENCES_DIR = RESOURCES_DIR / "ReferenceResults" / "Dymola"
+CONF_FILE = RESOURCES_DIR / "Scripts" / "BuildingsPy" / "conf.yml"
 
 # Model names in simulateModel("IDEAS.A.B", ...) and translateModelFMU("IDEAS.A.B", ...)
 # or translateModelFMU(modelToOpen="IDEAS.A.B", ...). Modifiers after the name are ignored.
@@ -46,6 +49,12 @@ def model_name(mos):
 def reference_name(mos):
     """Return the name of the reference result of a .mos file, as used by BuildingsPy."""
     return model_name(mos).replace(".", "_")
+
+
+def conf_model_names():
+    """Return the model names in conf.yml, in the order of the file."""
+    text = CONF_FILE.read_text(encoding="utf-8")
+    return re.findall(r"^- model_name:\s*(\S+)", text, flags=re.M)
 
 
 def report(title, items):
@@ -70,6 +79,10 @@ def main():
     unused = sorted(references - set(tests))
     missing = sorted(set(tests) - references)
 
+    conf_names = conf_model_names()
+    # BuildingsPy sorts with sorted(..., key=lambda i: i['model_name'])
+    conf_sorted = conf_names == sorted(conf_names)
+
     print(f"{len(tests)} regression tests, {len(references)} reference results.")
     if wrong_names:
         report("these .mos files do not test (only) the model with their name. "
@@ -82,9 +95,13 @@ def main():
         report("these regression tests have no reference result. "
                "Generate it by running the tests locally and commit it:",
                [tests[r].relative_to(REPO_DIR).as_posix() for r in missing])
-    if wrong_names or unused or missing:
+    if not conf_sorted:
+        report(f"the entries in {CONF_FILE.relative_to(REPO_DIR).as_posix()} are not sorted "
+               "by model_name. Sort them in this order:", sorted(conf_names))
+    if wrong_names or unused or missing or not conf_sorted:
         return 1
     print("OK: every regression test has the name of its model and exactly one reference result.")
+    print(f"OK: the {len(conf_names)} entries in conf.yml are sorted by model name.")
     return 0
 
 

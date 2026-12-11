@@ -27,11 +27,18 @@ The tests in GitHub Actions are automatically triggered with every push in a pul
 have to do anything to start the tests other than openning a pull request and pushing to its associated branch. 
 Note that the tests will be triggered also for pull requests across forks. 
 
-Three jobs are defined in the `github-actions.yml` file:
+Four jobs are defined in the `github-actions.yml` file:
 - *Packages* reads the list of packages to test from `packages.toml` (in `IDEAS/Resources/Scripts/tests/`) and checks 
 with `check_packages.py` that every regression test belongs to exactly one tested or excluded package. 
 When you add a new package with regression tests, add it to `packages.toml`. You can run the check locally with 
 `python IDEAS/Resources/Scripts/tests/check_packages.py` (Python 3.11 or later).
+It also checks with `check_reference_results.py` that every `.mos` file has the name of the model it tests and exactly 
+one reference result, and that the entries in `conf.yml` are sorted by model name.
+- *Static checks* runs on a GitHub-hosted runner, in parallel with the tests. It validates the HTML syntax of the 
+documentation with `bin/runUnitTests.py --validate-html-only`, and checks that the `package.order` files are sorted 
+as BuildingsPy writes them. To fix a failing check of the `package.order` files, run 
+`python -c "import buildingspy.development.refactor as r; r.write_package_order('.', recursive=True)"` in `IDEAS/` 
+and commit the changes.
 - *Test* runs one job per package on the private runner, to simulate the models and compare against reference results. 
 A failing package does not stop the other packages. The results, the logs and the funnel comparison files of each 
 package are kept as the artifact `logs-<package>` of the run.
