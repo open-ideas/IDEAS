@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - master
-      - 1512-improve-regression-testing
   pull_request:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
