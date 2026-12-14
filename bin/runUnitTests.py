@@ -48,6 +48,7 @@ def _validate_html(path):
             print(errMsg[i])
 
     if n_msg == 0:
+        print("OK: no malformed html syntax found.")
         return 0
     else:
         return 1
