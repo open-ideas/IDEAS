@@ -1,7 +1,7 @@
 - model_name: IDEAS.Examples.DetailedResidentialNoHeating
   dymola:
     time_out: 900
-    comment: Excluded from the tests, as the simulation fails without error message on the test server, see #1512.
+    comment: Excluded from the tests, as the simulation fails without error message on the test server, see #1516.
     translate: false
 - model_name: IDEAS.Examples.Tutorial.DetailedHouse.DetailedHouse09
   dymola:
