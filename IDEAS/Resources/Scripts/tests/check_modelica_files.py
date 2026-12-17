@@ -51,7 +51,16 @@ The rules and the section numbers are the same in MLS 3.6.
    The script reports a directory A next to a file A.mo. It does not check whether a
    class defined in package.mo has the same name as a file or directory.
 
-Check 1 reads all .mo files in IDEAS. Checks 2 to 5 skip IDEAS/Resources and hidden
+6. Files are stored in UTF-8, without byte order mark (BOM)
+   "Each Modelica file in the file system is stored in UTF-8 format." A file may start
+   with a BOM, but this is "a deprecated feature", and "it is recommended to never write
+   it" (MLS section 13.4 "File System Mapping of Package/Class"):
+       https://specification.modelica.org/maint/3.7/packages.html#file-system-mapping-of-package-class
+   The script reports files that start with a BOM, and files that are not valid UTF-8.
+   To remove a BOM, save the file as "UTF-8" instead of "UTF-8 with BOM", or run
+       sed -i '1s/^\xEF\xBB\xBF//' <file>
+
+Checks 1 and 6 read all .mo files in IDEAS. Checks 2 to 5 skip IDEAS/Resources and hidden
 directories such as .idea, as they are not part of the class hierarchy: the directory
 Resources stores the external resources of the library (MLS section 13.5
 "External Resources", https://specification.modelica.org/maint/3.7/packages.html#external-resources).
@@ -71,6 +80,9 @@ SPEC_STRINGS = SPEC + "lexical-structure.html#strings"
 SPEC_SINGLE_FILE = SPEC + "packages.html#mapping-a-package-class-hierarchy-into-a-single-file-nonstructured-entity"
 SPEC_DIRECTORY = SPEC + "packages.html#directory-hierarchy-mapping"
 SPEC_WITHIN = SPEC + "packages.html#the-within-clause"
+SPEC_FILE = SPEC + "packages.html#file-system-mapping-of-package-class"
+
+BOM = b"\xef\xbb\xbf"
 
 # Characters that may follow a backslash (S-ESCAPE in Appendix A.1 of the specification)
 VALID_ESCAPES = set("'\"?\\abfnrtv")
@@ -132,6 +144,20 @@ def split_code(text):
         code.append(blank(text[i:end]))
         i = end
     return "".join(code), escapes
+
+
+def check_encoding(mo, data):
+    """Return the errors of check 6 for the content data (bytes) of a .mo file, as (check, message)."""
+    errors = []
+    if data.startswith(BOM):
+        errors.append(("encoding", f"{library_path(mo)}:1: starts with a byte order mark (BOM)"))
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError as e:
+        line = data.count(b"\n", 0, e.start) + 1
+        errors.append(("encoding", f"{library_path(mo)}:{line}: is not valid UTF-8 "
+                                   f"(byte 0x{data[e.start]:02x})"))
+    return errors
 
 
 def library_path(path):
@@ -209,6 +235,9 @@ CHECKS = {
     "duplicate": ("these directories and files define a class with the same name. "
                   f"See MLS section 13.4.1 \"Directory Hierarchy Mapping\", {SPEC_DIRECTORY}",
                   "no directory and file define a class with the same name"),
+    "encoding": ("these files are not stored in UTF-8 without byte order mark (BOM). "
+                 f"See MLS section 13.4 \"File System Mapping of Package/Class\", {SPEC_FILE}",
+                 "every file is stored in UTF-8 without byte order mark"),
 }
 
 
@@ -217,7 +246,9 @@ def main():
     mo_files = [mo for mo in all_files if in_class_hierarchy(mo)]
     errors = []
     for mo in all_files:
-        code, escapes = split_code(mo.read_text(encoding="utf-8-sig", errors="replace"))
+        data = mo.read_bytes()
+        errors += check_encoding(mo, data)
+        code, escapes = split_code(data.decode("utf-8-sig", errors="replace"))
         errors += [("escape", f"{library_path(mo)}:{line}:{column}: {escape}")
                    for line, column, escape in escapes]
         if in_class_hierarchy(mo):

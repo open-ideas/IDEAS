@@ -45,7 +45,9 @@ that the `.mo` files follow these rules of the
   `IDEAS/Fluid/Taps/Examples/Tap.mo` 
   ([section 13.4.3](https://specification.modelica.org/maint/3.7/packages.html#the-within-clause)),
   - every directory has a `package.mo`, and no directory `A` is next to a file `A.mo` 
-  ([section 13.4.1](https://specification.modelica.org/maint/3.7/packages.html#directory-hierarchy-mapping)).
+  ([section 13.4.1](https://specification.modelica.org/maint/3.7/packages.html#directory-hierarchy-mapping)),
+  - every file is stored in UTF-8 without byte order mark (BOM); save it as "UTF-8" instead of "UTF-8 with BOM" 
+  ([section 13.4](https://specification.modelica.org/maint/3.7/packages.html#file-system-mapping-of-package-class)).
 
   The docstring of the script describes the checks in detail. It also 
 validates the HTML syntax of the documentation with `bin/runUnitTests.py --validate-html-only`, and checks that the `package.order` files are sorted 
