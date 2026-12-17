@@ -97,7 +97,7 @@ equation
           color={0,0,0},
           thickness=0.5)}), Documentation(info="<html>
 <p>The interior natural convective heat transfer coefficient <i>h<sub>c,i</sub></i> is computed for each interior surface as</p>
-<p><i>h<sub>c,i</sub> = n<sub>1</sub> &#183; D<sup>n2</sup> &#183; (T<sub>a</sub> - T<sub>s</sub>)<sup>n3</sub></i></p>
+<p><i>h<sub>c,i</sub> = n<sub>1</sub> &#183; D<sup>n2</sup> &#183; (T<sub>a</sub> - T<sub>s</sub>)<sup>n3</sup></i></p>
 <p>where</p>
 <ul>
 <li><i>D</i> is the characteristic length of the surface,</li>
@@ -132,7 +132,7 @@ a thermal circuit formulation for the direct radiant exchange between surfaces c
 <li>
 June 17, 2025, by Lucas Verleyen:<br/>
 Replaced images with inline equations.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1440>#1440</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1440\">#1440</a>.
 </li>
 <li>
 July 11, 2016 by Filip Jorissen:<br/>

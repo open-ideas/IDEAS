@@ -258,12 +258,12 @@ equation
 <li>
 May 29, 2022, by Filip Jorissen:<br/>
 Using full path for readMatrixSize for OM compatibility for
-issue <a href=https://github.com/open-ideas/IDEAS/issues/1254>#1254</a>.
+issue <a href=\"https://github.com/open-ideas/IDEAS/issues/1254\">#1254</a>.
 </li>
 <li>
 December 11, 2019, by Filip Jorissen:<br/>
 Revised input list for
-issue <a href=https://github.com/open-ideas/IDEAS/issues/1089>#1089</a>.
+issue <a href=\"https://github.com/open-ideas/IDEAS/issues/1089\">#1089</a>.
 </li>
 <li>August 21, 2018 by Damien Picard: <br/>Adapt the name of the states which have 
 changed due to the change of medium to <code>IDEAS.Media.Specialized.DryAir</code>.</li>

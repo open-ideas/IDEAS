@@ -193,7 +193,7 @@ Updated with <code>checkCoatings</code> for issue
 <li>
 January 25, 2019, by Filip Jorissen:<br/>
 Revised initial equation implementation.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/971>#971</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/971\">#971</a>.
 </li>
 <li>
 March 8, 2016, by Filip Jorissen:<br/>

@@ -136,28 +136,29 @@ The number of capacitive elements <i>n</i> used in modelling the transient therm
 <li><i>R<sub>res</sub></i> is the total thermal resistance of the lumped resistance,</li>
 <li><i>Q&#775;<sub>source</sub></i> are internal thermal sources that represent the added energy to the lumped capacity, and</li>
 <li><i>C<sub>c</sub></i> is the thermal capacity of the lumped capacity, equal to
-<i>(&rho; &#183; c<sub>p</sub> &#183; d<sub>c</sub> &#183; A)</i>, where</li>
+<i>(&rho; &#183; c<sub>p</sub> &#183; d<sub>c</sub> &#183; A)</i>, where
 <ul><li><i>&rho;</i> denotes the density,</li> 
 <li><i>c<sub>p</sub></i> is the specific heat capacity of the material,</li>
-<li><i>d<sub>c</sub></i> is the equivalent thickness of the lumped capacity, and
+<li><i>d<sub>c</sub></i> is the equivalent thickness of the lumped capacity, and</li>
 <li><i>A</i> is the surface area of the wall.</li></ul>
+</li>
 </ul>
 </html>", revisions="<html>
 <ul>
 <li>
 June 17, 2025, by Lucas Verleyen:<br/>
 Replaced images with inline equations.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1440>#1440</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1440\">#1440</a>.
 </li>
 <li>
 January 25, 2019, by Filip Jorissen:<br/>
 Revised initial equation implementation.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/971>#971</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/971\">#971</a>.
 </li>
 <li>
 January 25, 2018, by Filip Jorissen:<br/>
 Propagated <code>T_start</code> in the declaration of <code>T</code>.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/692>#692</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/692\">#692</a>.
 </li>
 <li>
 December 8, 2016, by Filip Jorissen and Damien Picard:<br/>

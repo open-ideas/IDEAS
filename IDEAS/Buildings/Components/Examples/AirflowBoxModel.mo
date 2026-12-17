@@ -144,6 +144,6 @@ First documented implementation.
     Diagram(coordinateSystem(extent={{-120,-100},{120,100}})),
     Icon(coordinateSystem(extent={{-100,-100},{100,100}})),
         __Dymola_Commands(file=
-          "Resources/Scripts/Dymola/Buildings/Components/Examples/AirflowOptions.mos"
+          "modelica://IDEAS/Resources/Scripts/Dymola/Buildings/Components/Examples/AirflowBoxModel.mos"
         "Simulate and plot"));
 end AirflowBoxModel;

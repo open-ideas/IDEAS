@@ -85,7 +85,7 @@ Connector that contains all environment information for many inclinations and ti
 <li>
 April 20, 2023 by Jelger Jansen:<br/>
 Make the connector expandable to avoid (pedantic check) warnings in Dymola 2022x.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/1317>#1317</a>
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/1317\">#1317</a>
 </li>
 <li>
 November 28, 2019, by Ian Beausoleil-Morrison:<br/>
@@ -97,7 +97,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/1089\">
 <li>
 March 27, 2018, by Filip Jorissen:<br/>
 Added relative humidity to weather bus.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/780>#780</a>
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/780\">#780</a>
 </li>
 <li>
 January 25, 2018 by Filip Jorissen:<br/>
@@ -109,7 +109,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/753\">
 March 21, 2017, by Filip Jorissen:<br/>
 Changed Reals into connectors for JModelica compatibility.
 Other compatibility changes. 
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/559>#559</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/559\">#559</a>.
 </li>
 <li>
 October 22, 2016, by Filip Jorissen:<br/>

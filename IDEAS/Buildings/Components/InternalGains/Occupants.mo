@@ -81,7 +81,7 @@ Sensible heat is emitted both as convective and radiant heat using a fixed weigh
 June 3, 2020 by Iago Cupeiro:<br/>
 Changed latent heat of evaporation of water.
 This is for issue
-<a href=https://github.com/open-ideas/IDEAS/issues/1141>#1141</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1141\">#1141</a>.
 </li>
 <li>
 July 26, 2018 by Filip Jorissen:<br/>
@@ -92,7 +92,7 @@ Revised implementation to add support for
 January 18, 2017 by Filip Jorissen:<br/>
 Changed latent heat of evaporation of water.
 This is for issue
-<a href=https://github.com/open-ideas/IDEAS/issues/635>#635</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/635\">#635</a>.
 </li>
 <li>
 July 18, 2016 by Filip Jorissen:<br/>

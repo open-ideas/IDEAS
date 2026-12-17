@@ -11,7 +11,7 @@ for both glazed and unglazed (WISC) collectors. The electrical submodel is
 internally coupled via a datasheet‑derived absorber–fluid heat transfer coefficient.
 </p>
 <h4>Model description</h4>
-<p><b>Thermal part</b><p>
+<p><b>Thermal part</b></p>
 <p>
 The equations related to the heat losses and heat gains can be found in the following models:
 </p>
@@ -27,7 +27,6 @@ Solar (thermal) heat gain: see
 IDEAS.Fluid.SolarCollectors.BaseClasses.EN12975SolarGain</a>
 </li>
 </ul>
-</p>
 <p>
 The thermal parameters used by this model are expressed in the ISO 9806:2017 quasi‑dynamic format.
 </p>
@@ -68,7 +67,7 @@ the approximate formula is:
 </p>
 <div style='display:flex; align-items:center; justify-content:center;'>
 <div style='padding-right:8px;'><i>U<sub>AbsFluid</sub> = </i></div>
-<table style='border-collapse:collapse; text-align:center;'>
+<table summary=\"Approximate formula for the absorber-fluid heat transfer coefficient\" style='border-collapse:collapse; text-align:center;'>
 <tr>
 <td style='padding:4px;'>
 <i>(&tau;&#183;&alpha;)<sub>eff</sub> – &eta;<sub>0,el</sub> &#183; (a<sub>1</sub> + a<sub>3</sub>&#183;u<sub>r</sub>)</i>
@@ -140,7 +139,7 @@ Special Issue on Modelica, FMI, and Open Standards.
 <li>
 Meertens, L., Jansen, J., Helsen, L. (2025).
 <i>Development and Experimental Validation of an Unglazed Photovoltaic-Thermal Collector Modelica Model that only needs Datasheet Parameters</i>,
-submitted to the 16th International Modelica & FMI Conference, Lucerne, Switzerland, Sep 8–10, 2025.
+submitted to the 16th International Modelica &amp; FMI Conference, Lucerne, Switzerland, Sep 8–10, 2025.
 </li>
 </ul>
 </html>"));

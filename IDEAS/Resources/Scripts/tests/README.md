@@ -12,7 +12,6 @@ The testing framework automates the tests using GitHub Actions with a self-hoste
 *blizz* (from *blizzard-the-calculation-wizard*). 
 The tests used to run in Travis, but a major refactoring was implemented in 
 [this PR](https://github.com/open-ideas/IDEAS/pull/1319) to benefit from the free-tier of GitHub Actions.
-The Travis files are still in the library for legacy but may be removed in the near future. 
 
 The core components of the testing framework are:
 - **Dockerfile** (in `IDEAS/Resources/Scripts/tests/`): defines the Docker image with all software dependencies needed 
@@ -28,11 +27,42 @@ The tests in GitHub Actions are automatically triggered with every push in a pul
 have to do anything to start the tests other than openning a pull request and pushing to its associated branch. 
 Note that the tests will be triggered also for pull requests across forks. 
 
-Two jobs are defined in the `github-actions.yml` file: *build* and *test*. The *build* job simply checks out the 
-repository code. The *test* job goes through each of the library packages in different steps to simulate the models and 
-compare against reference results. 
-Notice that the jobs and steps are defined in the `github-actions.yml` file and that every step explicitly sets 
-`INTERACTIVE=false` to run the tests in 
+Four jobs are defined in the `github-actions.yml` file:
+- *Packages* reads the list of packages to test from `packages.toml` (in `IDEAS/Resources/Scripts/tests/`) and checks 
+with `check_packages.py` that every regression test belongs to exactly one tested or excluded package. 
+When you add a new package with regression tests, add it to `packages.toml`. You can run the check locally with 
+`python IDEAS/Resources/Scripts/tests/check_packages.py` (Python 3.11 or later).
+It also checks with `check_reference_results.py` that every `.mos` file has the name of the model it tests and exactly 
+one reference result, and that the entries in `conf.yml` are sorted by model name.
+- *Static checks* runs on a GitHub-hosted runner, in parallel with the tests. It checks with `check_modelica_files.py` 
+that the `.mo` files follow these rules of the 
+[Modelica Language Specification 3.7](https://specification.modelica.org/maint/3.7/):
+  - strings contain no invalid escape sequences, such as `\e`; write a backslash as `\\` 
+  ([section 2.4.4](https://specification.modelica.org/maint/3.7/lexical-structure.html#strings)),
+  - the file `A.mo` only defines the class `A`, and the `package.mo` of the directory `A` the package `A` 
+  ([section 13.4.2](https://specification.modelica.org/maint/3.7/packages.html#mapping-a-package-class-hierarchy-into-a-single-file-nonstructured-entity)),
+  - every file starts with the within clause of its enclosing package, e.g. `within IDEAS.Fluid.Taps.Examples;` in 
+  `IDEAS/Fluid/Taps/Examples/Tap.mo` 
+  ([section 13.4.3](https://specification.modelica.org/maint/3.7/packages.html#the-within-clause)),
+  - every directory has a `package.mo`, and no directory `A` is next to a file `A.mo` 
+  ([section 13.4.1](https://specification.modelica.org/maint/3.7/packages.html#directory-hierarchy-mapping)),
+  - every file is stored in UTF-8 without byte order mark (BOM); save it as "UTF-8" instead of "UTF-8 with BOM" 
+  ([section 13.4](https://specification.modelica.org/maint/3.7/packages.html#file-system-mapping-of-package-class)).
+
+  The docstring of the script describes the checks in detail. In GitHub Actions, the script also shows each error 
+  as an annotation on the summary page of the run and in the tab *Files changed* of the pull request (at most 10 
+  annotations; the log lists all errors). The job also 
+validates the HTML syntax of the documentation with `bin/runUnitTests.py --validate-html-only`, and checks that the `package.order` files are sorted 
+as BuildingsPy writes them. To fix a failing check of the `package.order` files, run 
+`python -c "import buildingspy.development.refactor as r; r.write_package_order('.', recursive=True)"` in `IDEAS/` 
+and commit the changes.
+- *Test* runs one job per package on the private runner, to simulate the models and compare against reference results. 
+A failing package does not stop the other packages. The results, the logs and the funnel comparison files of each 
+package are kept as the artifact `logs-<package>` of the run.
+- *Regression tests* shows an overview of all packages, with the messages of the failed packages, on the summary page 
+of the run, under the title *Regression tests summary*.
+
+Every test job explicitly sets `INTERACTIVE=false` to run the tests in 
 ''batch mode'', that is, no new reference results are generated since we are only interested in checking whether tests 
 pass when running in the server. 
 It is possible to generate new reference results and visually compare trajectories with previous references when running 

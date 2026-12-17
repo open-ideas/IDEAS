@@ -718,7 +718,7 @@ such that they dissipate no power at zero flow.
 <li>
 April 27, 2017, by Filip Jorissen:<br/>
 Made compressor model replaceable.
-See <a href=https://github.com/open-ideas/IDEAS/issues/719>#719</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/719\">#719</a>.
 </li>
 <li>
 October 11, 2016, by Filip Jorissen:<br/>
@@ -771,7 +771,7 @@ See the references for a detailed discussion.
 For more information and the model validation see
 </p>
 <p>
-<a href=http://www.tandfonline.com/doi/full/10.1080/19401493.2016.1273391>
+<a href=\"http://www.tandfonline.com/doi/full/10.1080/19401493.2016.1273391\">
 Jorissen, F. and Boydens, W. and Helsen, L. 
 Validated Air Handling Unit Model using Indirect Evaporative Cooling. 
 Journal of Building Performance Simulation (2017).

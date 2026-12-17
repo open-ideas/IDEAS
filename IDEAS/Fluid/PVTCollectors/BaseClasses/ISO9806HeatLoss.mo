@@ -140,7 +140,6 @@ ambient air temperature
 Stefan–Boltzmann constant (<i>5.67×10⁻⁸</i> W/m²·K⁴)
 </li>
 </ul>
-</p>
 <p>
 This model captures additional wind- and long‑wave irradiance‑dependent heat‑loss 
 mechanisms defined in ISO&nbsp;9806:2017, allowing the collector performance to 
@@ -157,11 +156,11 @@ to match the ISO&nbsp;9806:2017
 formulation.
 </p>
 <h4>References</h4>
-<p>
+<ul>
 <li>
 ISO 9806:2017. <i><a href='https://www.iso.org/standard/67978.html'>Solar thermal collectors — Test methods</a></i>. ISO.
 </li>
-</p>
+</ul>
 </html>",
 revisions="<html>
 <ul>
@@ -174,7 +173,6 @@ This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1473\">#1473</a
 July 7, 2025, by Lone Meertens:<br/>
 First implementation PVT model. 
 This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1436\">#1436</a>.
-</a>.
 </li>
 </ul>
 </html>"));
