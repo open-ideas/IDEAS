@@ -138,7 +138,8 @@ jobs:
           retention-days: 14
           overwrite: true
   summary:
-    name: Summary
+    # GitHub titles the summary page of a job "<name of the job> summary"
+    name: Regression tests
     needs: [packages, test]
     if: ${{ !cancelled() && needs.packages.result == 'success' }}
     # Runs on a GitHub-hosted runner, as it does not need Dymola
@@ -182,8 +183,6 @@ jobs:
           n_missing = sum(r["outcome"] == "missing" for r in results)
 
           lines = [
-              "## Regression tests",
-              "",
               f"**{len(results)} packages: {n_ok} passed, {len(results) - n_ok - n_missing} failed"
               + (f", {n_missing} without result" if n_missing else "") + "**",
               "",

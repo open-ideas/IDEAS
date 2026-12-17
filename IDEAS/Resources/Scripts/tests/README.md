@@ -59,7 +59,8 @@ and commit the changes.
 - *Test* runs one job per package on the private runner, to simulate the models and compare against reference results. 
 A failing package does not stop the other packages. The results, the logs and the funnel comparison files of each 
 package are kept as the artifact `logs-<package>` of the run.
-- *Summary* shows an overview of all packages, with the messages of the failed packages, on the summary page of the run.
+- *Regression tests* shows an overview of all packages, with the messages of the failed packages, on the summary page 
+of the run, under the title *Regression tests summary*.
 
 Every test job explicitly sets `INTERACTIVE=false` to run the tests in 
 ''batch mode'', that is, no new reference results are generated since we are only interested in checking whether tests 
