@@ -122,3 +122,5 @@ Implementation is based on <code>Modelica.Fluid</code>.
           textColor={0,0,0},
           textString=DynamicSelect("", String(T-273.15, format=".1f")))}));
 end Temperature;
+model Extra "TEMPORARY test of check_modelica_files.py"
+end Extra;

@@ -50,7 +50,7 @@ revisions="<html>
 <ul>
 <li>
 September 21, 2020, by Michael Wetter:<br/>
-Introduced parameter <code>warnAboutOnePortConnection</code> and updated documentation.<br/>
+Introduced parameter <code>warnAboutOnePortConnection</code> and updated documentation, see C:\Temp.<br/>
 This is for
 <a href=\"https://github.com/ibpsa/modelica-ibpsa/issues/1399\">#1399</a>.
 </li>

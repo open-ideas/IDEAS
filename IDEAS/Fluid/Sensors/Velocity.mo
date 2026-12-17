@@ -1,4 +1,4 @@
-within IDEAS.Fluid.Sensors;
+﻿within IDEAS.Fluid.Sensors;
 model Velocity "Ideal sensor for flow velocity"
   extends IDEAS.Fluid.Sensors.BaseClasses.PartialDynamicFlowSensor;
   extends Modelica.Icons.RoundSensor;

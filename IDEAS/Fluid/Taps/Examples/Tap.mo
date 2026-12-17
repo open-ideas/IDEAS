@@ -1,4 +1,4 @@
-within IDEAS.Fluid.Taps.Examples;
+within IDEAS.Fluid;
 model Tap "Example with two 'Tap' models"
   extends Modelica.Icons.Example;
   package Medium = IDEAS.Media.Water;
