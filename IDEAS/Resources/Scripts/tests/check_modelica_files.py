@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Check the .mo files of IDEAS for errors that a Modelica tool would report.
+r"""Check the .mo files of IDEAS for errors that a Modelica tool would report.
 
 The checks only read the text of the files, so they need no Modelica tool.
 
 This script reports invalid escape sequences in strings and quoted identifiers.
 In a string or a quoted identifier, a backslash must be followed by one of the
-characters ' " ? \\ a b f n r t v (Modelica Language Specification 3.6, section 2.4.4
-and Appendix A.1). For example, "C:\\Temp" and "<code>\\e25590c\\</code>" are
-invalid; write the backslash itself as \\\\, e.g. "<code>\\\\e25590c\\\\</code>".
+characters ' " ? \ a b f n r t v (Modelica Language Specification 3.6, section 2.4.4
+and Appendix A.1). For example, "C:\Temp" and "<code>\e25590c\</code>" are
+invalid; write the backslash itself as \\, e.g. "<code>\\e25590c\\</code>".
 Some tools accept such strings, but OpenModelica reports a syntax error.
 
 Run from anywhere, e.g. from the root of the repository:
