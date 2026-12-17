@@ -10,6 +10,8 @@ concurrency:
 jobs:
   packages:
     name: Packages
+    # TEMPORARY (test of the annotations): disabled, so that only Static checks runs
+    if: false
     # Runs on a GitHub-hosted runner, as it does not need Dymola
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -63,6 +65,8 @@ jobs:
   test:
     name: Test ${{ matrix.package }}
     needs: packages
+    # TEMPORARY (test of the annotations): disabled, so that only Static checks runs
+    if: false
     runs-on: blizz
     timeout-minutes: 60
     strategy:
@@ -140,7 +144,8 @@ jobs:
   summary:
     name: Summary
     needs: [packages, test]
-    if: ${{ !cancelled() && needs.packages.result == 'success' }}
+    # TEMPORARY (test of the annotations): disabled, so that only Static checks runs
+    if: false
     # Runs on a GitHub-hosted runner, as it does not need Dymola
     runs-on: ubuntu-latest
     timeout-minutes: 5
