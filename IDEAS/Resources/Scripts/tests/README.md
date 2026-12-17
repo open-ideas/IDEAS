@@ -34,8 +34,9 @@ When you add a new package with regression tests, add it to `packages.toml`. You
 `python IDEAS/Resources/Scripts/tests/check_packages.py` (Python 3.11 or later).
 It also checks with `check_reference_results.py` that every `.mos` file has the name of the model it tests and exactly 
 one reference result, and that the entries in `conf.yml` are sorted by model name.
-- *Static checks* runs on a GitHub-hosted runner, in parallel with the tests. It validates the HTML syntax of the 
-documentation with `bin/runUnitTests.py --validate-html-only`, and checks that the `package.order` files are sorted 
+- *Static checks* runs on a GitHub-hosted runner, in parallel with the tests. It checks with `check_modelica_files.py` 
+that the strings in the `.mo` files contain no invalid escape sequences, such as `\e` (write a backslash as `\\`), 
+validates the HTML syntax of the documentation with `bin/runUnitTests.py --validate-html-only`, and checks that the `package.order` files are sorted 
 as BuildingsPy writes them. To fix a failing check of the `package.order` files, run 
 `python -c "import buildingspy.development.refactor as r; r.write_package_order('.', recursive=True)"` in `IDEAS/` 
 and commit the changes.

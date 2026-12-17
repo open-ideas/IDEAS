@@ -39,6 +39,9 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Fails if a string contains an invalid escape sequence, such as \e
+      - name: Check the .mo files for invalid escape sequences
+        run: python3 IDEAS/Resources/Scripts/tests/check_modelica_files.py
       # Same BuildingsPy version as in the Docker image (see IDEAS/Resources/Scripts/tests/Dockerfile)
       - name: Install tidy and BuildingsPy
         run: |
