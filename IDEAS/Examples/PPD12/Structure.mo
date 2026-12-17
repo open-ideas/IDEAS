@@ -532,7 +532,7 @@ This model only contains the building structure.
 <ul>
 <li>April 21, 2026, by Lone Meertens:<br/>
 Fixed invalid escape sequences in Documentation annotation by correcting commit 
-link formatting (changed <code>\e25590c\</code> to <code>e25590c</code>) to avoid 
+link formatting (changed <code>\\e25590c\\</code> to <code>e25590c</code>) to avoid 
 OpenModelica syntax errors. This is for <a href=\"https://github.com/open-ideas/IDEAS/pull/1484\">#1484</a>.
 </li>
 <li>
