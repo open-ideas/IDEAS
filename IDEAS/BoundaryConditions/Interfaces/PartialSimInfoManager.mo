@@ -1,4 +1,4 @@
-﻿within IDEAS.BoundaryConditions.Interfaces;
+within IDEAS.BoundaryConditions.Interfaces;
 partial model PartialSimInfoManager
   "Partial providing structure for SimInfoManager"
 
