@@ -65,12 +65,20 @@ directories such as .idea, as they are not part of the class hierarchy: the dire
 Resources stores the external resources of the library (MLS section 13.5
 "External Resources", https://specification.modelica.org/maint/3.7/packages.html#external-resources).
 
+In GitHub Actions, the script also writes each error as an annotation, which GitHub
+shows on the summary page of the run, in the tab Checks of the pull request, and in the
+tab Files changed of the pull request, at the line of the error if the pull request
+changes that line. GitHub shows at most 10 error annotations per step; the log always
+lists all errors.
+
 Run from anywhere, e.g. from the root of the repository:
     python IDEAS/Resources/Scripts/tests/check_modelica_files.py
 """
+import os
 import re
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 LIBRARY_DIR = Path(__file__).resolve().parents[3]
 REPO_DIR = LIBRARY_DIR.parent
@@ -146,17 +154,86 @@ def split_code(text):
     return "".join(code), escapes
 
 
+class Error(NamedTuple):
+    """An error of a check in a file or directory, with its line and column if known."""
+    check: str
+    path: Path
+    message: str
+    line: int = 0
+    column: int = 0
+
+    def location(self):
+        """Return the location in the log, e.g. IDEAS/Fluid/Taps/Tap.mo:12:5 or IDEAS/Fluid/."""
+        location = library_path(self.path) + ("/" if self.path.is_dir() else "")
+        if self.line:
+            location += f":{self.line}" + (f":{self.column}" if self.column else "")
+        return location
+
+    def text(self):
+        """Return the error as written in the log, e.g. IDEAS/Fluid/Taps/Tap.mo:1: no within clause."""
+        return f"{self.location()}{':' if self.line else ''} {self.message}"
+
+
+class Check(NamedTuple):
+    """A check, with the section of the specification that defines its rule."""
+    title: str
+    error: str
+    hint: str
+    ok: str
+    section: str
+    url: str
+
+
+CHECKS = {
+    "escape": Check(
+        "Invalid escape sequence",
+        "these strings contain invalid escape sequences.",
+        "Write a backslash as \\\\.",
+        "no invalid escape sequences in strings",
+        '2.4.4 "Strings"', SPEC_STRINGS),
+    "name": Check(
+        "Class name does not match the file name",
+        "these files do not define (only) the class with the name of the file.",
+        "The file A.mo must only define the class A, and the package.mo of the directory A the class A.",
+        "every file defines only the class with its name",
+        '13.4.2 "Single File Mapping"', SPEC_SINGLE_FILE),
+    "within": Check(
+        "Wrong within clause",
+        "these files do not start with a within clause that names the enclosing package.",
+        "A file must start with the within clause of its enclosing package.",
+        "every file starts with the within clause of its enclosing package",
+        '13.4.3 "The within Clause"', SPEC_WITHIN),
+    "package": Check(
+        "Missing package.mo",
+        "these directories have no package.mo.",
+        "Every directory of the library must contain a package.mo.",
+        "every directory has a package.mo",
+        '13.4.1 "Directory Hierarchy Mapping"', SPEC_DIRECTORY),
+    "duplicate": Check(
+        "Two classes with the same name",
+        "these files are next to a directory that defines a class with the same name.",
+        "Rename or remove the file or the directory.",
+        "no directory and file define a class with the same name",
+        '13.4.1 "Directory Hierarchy Mapping"', SPEC_DIRECTORY),
+    "encoding": Check(
+        "Not UTF-8 without byte order mark",
+        "these files are not stored in UTF-8 without byte order mark (BOM).",
+        'Save the file as "UTF-8" instead of "UTF-8 with BOM".',
+        "every file is stored in UTF-8 without byte order mark",
+        '13.4 "File System Mapping of Package/Class"', SPEC_FILE),
+}
+
+
 def check_encoding(mo, data):
-    """Return the errors of check 6 for the content data (bytes) of a .mo file, as (check, message)."""
+    """Return the errors of check 6 for the content data (bytes) of a .mo file."""
     errors = []
     if data.startswith(BOM):
-        errors.append(("encoding", f"{library_path(mo)}:1: starts with a byte order mark (BOM)"))
+        errors.append(Error("encoding", mo, "starts with a byte order mark (BOM)", 1))
     try:
         data.decode("utf-8")
     except UnicodeDecodeError as e:
         line = data.count(b"\n", 0, e.start) + 1
-        errors.append(("encoding", f"{library_path(mo)}:{line}: is not valid UTF-8 "
-                                   f"(byte 0x{data[e.start]:02x})"))
+        errors.append(Error("encoding", mo, f"is not valid UTF-8 (byte 0x{data[e.start]:02x})", line))
     return errors
 
 
@@ -184,61 +261,70 @@ def expected_class(mo):
 
 
 def check_class_and_within(mo, code):
-    """Return the errors of checks 2 and 3 for a .mo file, as (check, message)."""
+    """Return the errors of checks 2 and 3 for a .mo file."""
     name, enclosing = expected_class(mo)
     header = HEADER.match(code)
     if not header:
-        return [("name", f"{library_path(mo)}:1: no class definition found, expected class {name}")]
+        return [Error("name", mo, f"no class definition found, expected class {name}", 1)]
     errors = []
     line = code.count("\n", 0, header.start("name")) + 1
     if header.group("name") != name:
-        errors.append(("name", f"{library_path(mo)}:{line}: defines class "
-                               f"{header.group('name')}, expected {name}"))
+        errors.append(Error("name", mo, f"defines class {header.group('name')}, expected {name}", line))
     elif not header.group("short") and not re.search(rf"\bend\s+{name}\s*;\s*\Z", code):
         last_line = code.rstrip().count("\n") + 1
-        errors.append(("name", f"{library_path(mo)}:{last_line}: does not end with \"end {name};\", "
-                               f"so it defines more than the class {name}"))
+        errors.append(Error("name", mo, f"does not end with \"end {name};\", "
+                                        f"so it defines more than the class {name}", last_line))
     within = header.group("within")
     if within != enclosing and not (enclosing == "" and within is None):
         found = "no within clause" if within is None else f"\"within {within};\""
         line = code.count("\n", 0, header.start("within")) + 1 if within is not None else 1
-        errors.append(("within", f"{library_path(mo)}:{line}: {found}, expected \"within {enclosing};\""))
+        errors.append(Error("within", mo, f"{found}, expected \"within {enclosing};\"", line))
     return errors
 
 
 def check_directories(mo_files):
-    """Return the errors of checks 4 and 5, as (check, message)."""
+    """Return the errors of checks 4 and 5."""
     directories = {d for mo in mo_files for d in mo.parents if d == LIBRARY_DIR or LIBRARY_DIR in d.parents}
     errors = []
     for d in sorted(directories):
         if not (d / "package.mo").is_file():
-            errors.append(("package", f"{library_path(d)}/ has no package.mo"))
+            errors.append(Error("package", d, "has no package.mo"))
         if (d.parent / (d.name + ".mo")).is_file():
-            errors.append(("duplicate", f"{library_path(d)}/ and {library_path(d)}.mo both define "
-                                        f"the class {d.name}"))
+            errors.append(Error("duplicate", d.parent / (d.name + ".mo"),
+                                f"is next to the directory {d.name}/, which also defines "
+                                f"the class {d.name}", 1))
     return errors
 
 
-CHECKS = {
-    "escape": ("these strings contain invalid escape sequences. Write a backslash as \\\\. "
-               f"See MLS section 2.4.4 \"Strings\", {SPEC_STRINGS}",
-               "no invalid escape sequences in strings"),
-    "name": ("these files do not define (only) the class with the name of the file. "
-             f"See MLS section 13.4.2 \"Single File Mapping\", {SPEC_SINGLE_FILE}",
-             "every file defines only the class with its name"),
-    "within": ("these files do not start with a within clause that names the enclosing package. "
-               f"See MLS section 13.4.3 \"The within Clause\", {SPEC_WITHIN}",
-               "every file starts with the within clause of its enclosing package"),
-    "package": ("these directories have no package.mo. "
-                f"See MLS section 13.4.1 \"Directory Hierarchy Mapping\", {SPEC_DIRECTORY}",
-                "every directory has a package.mo"),
-    "duplicate": ("these directories and files define a class with the same name. "
-                  f"See MLS section 13.4.1 \"Directory Hierarchy Mapping\", {SPEC_DIRECTORY}",
-                  "no directory and file define a class with the same name"),
-    "encoding": ("these files are not stored in UTF-8 without byte order mark (BOM). "
-                 f"See MLS section 13.4 \"File System Mapping of Package/Class\", {SPEC_FILE}",
-                 "every file is stored in UTF-8 without byte order mark"),
-}
+def annotation(error):
+    """Return the GitHub Actions workflow command that shows the error as an annotation.
+
+    See https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+    The message and the properties are escaped as in the toolkit of GitHub Actions.
+    """
+    def escape_data(s):
+        return s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+    def escape_property(s):
+        return escape_data(s).replace(":", "%3A").replace(",", "%2C")
+
+    check = CHECKS[error.check]
+    title = f"{check.title} (MLS {check.section.split()[0]})"
+    properties = []
+    # An annotation can only refer to a file, not to a directory. GitHub shows the file
+    # and the line above the message, so only the message of a directory names its path.
+    if error.path.is_file():
+        message = error.message[0].upper() + error.message[1:]
+        properties.append(f"file={escape_property(library_path(error.path))}")
+        if error.line:
+            properties.append(f"line={error.line}")
+        if error.column:
+            properties.append(f"col={error.column}")
+    else:
+        message = error.text()
+    message += f". {check.hint} See MLS section {check.section}: {check.url}"
+    properties.append(f"title={escape_property(title)}")
+    return f"::error {','.join(properties)}::{escape_data(message)}"
 
 
 def main():
@@ -249,7 +335,7 @@ def main():
         data = mo.read_bytes()
         errors += check_encoding(mo, data)
         code, escapes = split_code(data.decode("utf-8-sig", errors="replace"))
-        errors += [("escape", f"{library_path(mo)}:{line}:{column}: {escape}")
+        errors += [Error("escape", mo, f"invalid escape sequence {escape}", line, column)
                    for line, column, escape in escapes]
         if in_class_hierarchy(mo):
             errors += check_class_and_within(mo, code)
@@ -257,14 +343,20 @@ def main():
 
     print(f"{len(all_files)} .mo files, of which {len(mo_files)} in the class hierarchy "
           "(without IDEAS/Resources).", flush=True)
-    for check, (error, ok) in CHECKS.items():
-        messages = [message for c, message in errors if c == check]
-        if messages:
-            print(f"\nERROR: {error}", file=sys.stderr)
-            for message in messages:
-                print(f"  - {message}", file=sys.stderr, flush=True)
+    for key, check in CHECKS.items():
+        check_errors = [e for e in errors if e.check == key]
+        if check_errors:
+            print(f"\nERROR: {check.error} {check.hint} See MLS section {check.section}, {check.url}",
+                  file=sys.stderr)
+            for e in check_errors:
+                print(f"  - {e.text()}", file=sys.stderr, flush=True)
         else:
-            print(f"OK: {ok}.", flush=True)
+            print(f"OK: {check.ok}.", flush=True)
+
+    if errors and os.environ.get("GITHUB_ACTIONS") == "true":
+        print("\nAnnotations of the errors (GitHub shows at most 10 of them):", flush=True)
+        for e in errors:
+            print(annotation(e), flush=True)
     return 1 if errors else 0
 
 

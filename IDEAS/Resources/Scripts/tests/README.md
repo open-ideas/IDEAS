@@ -49,7 +49,9 @@ that the `.mo` files follow these rules of the
   - every file is stored in UTF-8 without byte order mark (BOM); save it as "UTF-8" instead of "UTF-8 with BOM" 
   ([section 13.4](https://specification.modelica.org/maint/3.7/packages.html#file-system-mapping-of-package-class)).
 
-  The docstring of the script describes the checks in detail. It also 
+  The docstring of the script describes the checks in detail. In GitHub Actions, the script also shows each error 
+  as an annotation on the summary page of the run and in the tab *Files changed* of the pull request (at most 10 
+  annotations; the log lists all errors). The job also 
 validates the HTML syntax of the documentation with `bin/runUnitTests.py --validate-html-only`, and checks that the `package.order` files are sorted 
 as BuildingsPy writes them. To fix a failing check of the `package.order` files, run 
 `python -c "import buildingspy.development.refactor as r; r.write_package_order('.', recursive=True)"` in `IDEAS/` 
