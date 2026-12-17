@@ -35,7 +35,19 @@ When you add a new package with regression tests, add it to `packages.toml`. You
 It also checks with `check_reference_results.py` that every `.mos` file has the name of the model it tests and exactly 
 one reference result, and that the entries in `conf.yml` are sorted by model name.
 - *Static checks* runs on a GitHub-hosted runner, in parallel with the tests. It checks with `check_modelica_files.py` 
-that the strings in the `.mo` files contain no invalid escape sequences, such as `\e` (write a backslash as `\\`), 
+that the `.mo` files follow these rules of the 
+[Modelica Language Specification 3.7](https://specification.modelica.org/maint/3.7/):
+  - strings contain no invalid escape sequences, such as `\e`; write a backslash as `\\` 
+  ([section 2.4.4](https://specification.modelica.org/maint/3.7/lexical-structure.html#strings)),
+  - the file `A.mo` only defines the class `A`, and the `package.mo` of the directory `A` the package `A` 
+  ([section 13.4.2](https://specification.modelica.org/maint/3.7/packages.html#mapping-a-package-class-hierarchy-into-a-single-file-nonstructured-entity)),
+  - every file starts with the within clause of its enclosing package, e.g. `within IDEAS.Fluid.Taps.Examples;` in 
+  `IDEAS/Fluid/Taps/Examples/Tap.mo` 
+  ([section 13.4.3](https://specification.modelica.org/maint/3.7/packages.html#the-within-clause)),
+  - every directory has a `package.mo`, and no directory `A` is next to a file `A.mo` 
+  ([section 13.4.1](https://specification.modelica.org/maint/3.7/packages.html#directory-hierarchy-mapping)).
+
+  The docstring of the script describes the checks in detail. It also 
 validates the HTML syntax of the documentation with `bin/runUnitTests.py --validate-html-only`, and checks that the `package.order` files are sorted 
 as BuildingsPy writes them. To fix a failing check of the `package.order` files, run 
 `python -c "import buildingspy.development.refactor as r; r.write_package_order('.', recursive=True)"` in `IDEAS/` 
