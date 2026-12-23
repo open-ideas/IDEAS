@@ -179,7 +179,7 @@ equation
 <p>
 This is a floor model that should be used to
 simulate floors on solid ground.
-See <a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface>IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface</a> 
+See <a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface\">IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface</a> 
 for equations, options, parameters, validation and dynamics that are common for all surfaces.
 </p>
 <h4>Typical use and important parameters</h4>
@@ -209,7 +209,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/1337\">#1337</a>
 <li>
 May 16, 2024, by Lucas Verleyen:<br>
 Created final and protected parameter <code>T_start_gro</code> for initial temperature of the ground (<code>layGro</code>).<br>
-See <a href=https://github.com/open-ideas/IDEAS/issues/1292>#1292</a> for more information.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1292\">#1292</a> for more information.
 </li>
 <li>
 Februari 18, 2024, by Filip Jorissen:<br/>
@@ -231,7 +231,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/1067\">
 <li>
 January 25, 2019, by Filip Jorissen:<br/>
 Revised initial equation implementation.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/971>#971</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/971\">#971</a>.
 </li>
 <li>
 August 10, 2018 by Damien Picard:<br/>

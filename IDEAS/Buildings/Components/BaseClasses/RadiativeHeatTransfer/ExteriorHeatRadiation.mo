@@ -85,7 +85,7 @@ equation
 <li>
 June 17, 2025, by Lucas Verleyen:<br/>
 Replaced images with inline equations.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1440>#1440</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1440\">#1440</a>.
 </li>
 </ul>
 </html>"),

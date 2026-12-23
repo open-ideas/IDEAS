@@ -1,0 +1,12 @@
+# EditorConfig, read by many editors such as VS Code, Visual Studio, JetBrains IDEs,
+# Notepad++ and Vim, natively or with a plugin, see https://editorconfig.org
+# Dymola does not read this file.
+root = true
+
+# Modelica files are stored in UTF-8 without byte order mark (BOM), see section 13.4 of
+# the Modelica Language Specification 3.7:
+# https://specification.modelica.org/maint/3.7/packages.html#file-system-mapping-of-package-class
+# This is checked by IDEAS/Resources/Scripts/tests/check_modelica_files.py.
+# Line endings are set in .gitattributes.
+[*.{mo,mos,order}]
+charset = utf-8

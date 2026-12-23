@@ -265,7 +265,7 @@ equation
 <p>
 This is a wall model that should be used
 to simulate a wall or floor between two zones.
-See <a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface>IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface</a> 
+See <a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface\">IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface</a> 
 for equations, options, parameters, validation and dynamics that are common for all surfaces.
 </p>
 <h4>Typical use and important parameters</h4>

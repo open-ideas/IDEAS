@@ -48,7 +48,7 @@ Revised documentation for IDEAS 1.0.
 November 14, 2016 by Filip Jorissen:<br/>
 Removed insulationType and insulationThickness
 as these parameters could lead to confusion.
-See <a href=https://github.com/open-ideas/IDEAS/issues/583>issue 583</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/583\">issue 583</a>.
 </li>
 <li>
 Augustus 1, 2016 by Filip Jorissen:<br/>

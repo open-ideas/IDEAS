@@ -1,4 +1,4 @@
-﻿within IDEAS.Buildings.Data.Interfaces;
+within IDEAS.Buildings.Data.Interfaces;
 record WindPressureCoeff
   "Record for storing tables for wind pressure coeff"
   extends Modelica.Icons.Record;

@@ -261,6 +261,7 @@ Specify <code>QDesign</code> greater than 0 and <code>QNom</code> wil be calcula
 <i>QNom = QDesign * betaFactor / fraLosDesNom</i>
 </li>
 </ol>
+</li>
 <li>
 Connect <code>TSet</code>, the flowPorts and the heatPort to environment.
 </li>

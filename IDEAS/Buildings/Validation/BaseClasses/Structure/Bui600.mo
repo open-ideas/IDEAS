@@ -36,7 +36,7 @@ Added missing each for #1254.
 March 8, 2017 by Filip Jorissen:<br/>
 Added angle for offsetting building rotation.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/689>#689</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/689\">#689</a>.
 </li>
 </ul>
 </html>"));
