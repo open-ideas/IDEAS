@@ -141,12 +141,15 @@ jobs:
     # GitHub titles the summary page of a job "<name of the job> summary"
     name: Regression tests
     needs: [packages, test]
-    if: ${{ !cancelled() && needs.packages.result == 'success' }}
+    # This job is the required status check of master, so it always runs and fails unless all
+    # packages passed: GitHub treats a required check that is skipped as passed
+    if: ${{ always() }}
     # Runs on a GitHub-hosted runner, as it does not need Dymola
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Download results of all packages
+        if: ${{ needs.packages.result == 'success' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: logs-*
@@ -154,10 +157,16 @@ jobs:
       - name: Write overview to the summary page
         shell: python3 {0}
         env:
+          PACKAGES_RESULT: ${{ needs.packages.result }}
           PACKAGES: ${{ needs.packages.outputs.packages }}
           EXCLUDED: ${{ needs.packages.outputs.excluded }}
         run: |
           import json, os
+
+          if os.environ["PACKAGES_RESULT"] != "success":
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                  f.write("**The regression tests did not run, because the job `Packages` did not pass.**\n")
+              raise SystemExit(f"The job Packages did not pass (result: {os.environ['PACKAGES_RESULT']})")
 
           ICONS = {"success": "✅", "failure": "❌", "cancelled": "⏹️", "skipped": "⏭️"}
 
@@ -213,3 +222,7 @@ jobs:
 
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write("\n".join(lines) + "\n")
+
+          # Packages without a result (e.g. a job that timed out) also count as not passed
+          if n_ok != len(results):
+              raise SystemExit(f"{len(results) - n_ok} of {len(results)} packages did not pass")
