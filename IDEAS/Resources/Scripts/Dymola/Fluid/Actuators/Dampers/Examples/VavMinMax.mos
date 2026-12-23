@@ -1,0 +1,14 @@
+simulateModel("IDEAS.Fluid.Actuators.Dampers.Examples.VavMinMax", method="CVode", tolerance=1e-6, stopTime=1.0, resultFile="VavMinMax");
+createPlot(id = 1,
+ position = {73, 9, 598, 390},
+ x = "yRam.y",
+ y = {"preInd.m_flow", "vav.m_flow"},
+ range = {0.15, 0.6, 11.0, 7.0},
+ autoscale = true,
+ autoerase = true,
+ autoreplot = true,
+ grid = true,
+ color = true,
+ filename = "VavMinMax.mat",
+ leftTitleType = 1,
+ bottomTitleType = 1);
