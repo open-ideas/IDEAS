@@ -74,7 +74,7 @@ and one of these decisions:
 | Decision | Meaning | Merge behaviour |
 |---|---|---|
 | `keep` | IDEAS keeps its change | IBPSA changes are merged in; conflicts are resolved manually |
-| `frozen` | IDEAS always keeps its version | IBPSA changes are reverted by the script and listed in the report |
+| `frozen` | IDEAS always keeps its version, also for IBPSA files that IDEAS removed | IBPSA changes are reverted by the script and listed in the report |
 | `upstream` | IDEAS keeps its change until IBPSA accepts it | as `keep`; remove the entry once IBPSA has the change |
 
 Reference results and `package.order` files are not registered; IDEAS keeps its own

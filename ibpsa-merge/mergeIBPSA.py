@@ -324,7 +324,10 @@ def cmd_check(args, report=None, main=None):
         lines.extend(fmt(p) for p in items) if items else lines.append("None.")
         lines.append("")
 
-    section("Registered deviations", [p for p in differing if p in deviations],
+    # Files removed in IDEAS on purpose are registered deviations as well.
+    registered = [p for p in differing + missing_main if p in deviations]
+    missing_main = [p for p in missing_main if p not in deviations]
+    section("Registered deviations", sorted(registered),
             lambda p: "- `{}`: **{}**, {}".format(p, deviations[p]["decision"],
                                                   deviations[p]["reason"].strip()))
     section("Unregistered deviations: register them or follow IBPSA", unregistered)

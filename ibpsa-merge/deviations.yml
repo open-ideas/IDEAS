@@ -12,7 +12,8 @@
 #   decision: keep     - keep the IDEAS change; upstream changes are merged in
 #                        (conflicts are resolved manually)
 #             frozen   - always keep the IDEAS version; upstream changes are
-#                        reverted by the merge script and listed in the report
+#                        reverted by the merge script and listed in the report.
+#                        Also used for IBPSA files that IDEAS removed on purpose.
 #             upstream - keep the IDEAS change until it is accepted in IBPSA,
 #                        then remove the entry and follow IBPSA
 #   reason:   why IDEAS deviates
@@ -30,6 +31,21 @@ deviations:
   - path: IDEAS/Types/Tilt/package.order
     decision: frozen
     reason: Contains the IDEAS constant Tilt.Other (see Types/Tilt/package.mo).
+
+  - path: IDEAS/Resources/Scripts/travis/dymola/dymola
+    decision: frozen
+    reason: Legacy Travis test script, removed in IDEAS; the tests run in GitHub Actions.
+    issue: https://github.com/open-ideas/IDEAS/pull/1517
+
+  - path: IDEAS/Resources/Scripts/travis/omc/omc
+    decision: frozen
+    reason: Legacy Travis test script, removed in IDEAS; the tests run in GitHub Actions.
+    issue: https://github.com/open-ideas/IDEAS/pull/1517
+
+  - path: IDEAS/Resources/Scripts/JModelica/buildingspy_to_csv.py
+    decision: frozen
+    reason: Legacy JModelica test script, removed in IDEAS.
+    issue: https://github.com/open-ideas/IDEAS/pull/1517
 
   - path: IDEAS/BoundaryConditions/Types.mo
     decision: keep
