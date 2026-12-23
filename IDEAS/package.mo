@@ -9,8 +9,9 @@ annotation (
   versionDate="2025-09-03",
   dateModified="2025-09-03",
   conversion(
-    from(version="0.3",
-         to="1.0",
+    // Release v0.3.0 declares version="0.2" in its package.mo
+    from(version="0.2",
+         to="1.0.0",
          script="modelica://IDEAS/Resources/Scripts/Conversion/ConvertIDEAS_from_0.3_to_1.0.mos"),
     from(version="2.2.1",
          to="3.0.0",
