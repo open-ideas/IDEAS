@@ -47,6 +47,7 @@ which can be found in the
 </p>
 
 <h4>References</h4>
+<ul>
 <li>
 ISO 9806:2017. <i><a href='https://www.iso.org/standard/67978.html'>Solar thermal collectors — Test methods</a></i>. ISO.
 </li>

@@ -129,7 +129,7 @@ equation
 <p>
 This is a wall model that should be used
 to simulate a wall between a zone and a prescribed temperature or prescribed heat flow rate boundary condition.
-See <a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface>IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface</a> 
+See <a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface\">IDEAS.Buildings.Components.Interfaces.PartialOpaqueSurface</a> 
 for equations, options, parameters, validation and dynamics that are common for all surfaces.
 </p>
 <h4>Main equations</h4>
@@ -144,7 +144,9 @@ to enable an input for a prescribed boundary condition temperature or heat flow 
 Alternatively, parameters <code>use_T_fixed</code> and <code>T_fixed</code> can be used
 to specify a fixed boundary condition temperature.
 It is not allowed to enabled multiple of these three options. 
-If all are disabled, an adiabatic boundary (<code>Q_flow=0</code>) is used.</p>
+If all are disabled, an adiabatic boundary (<code>Q_flow=0</code>) is used.
+</p>
+<p>
 Parameters <code>T_in_nom</code> and <code>Q_in_nom</code> are used for the calculation 
 of heat losses, when the temperature boundary condition and heat flow boundary condition are applied, respectively.  
 </p>
@@ -168,7 +170,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/1131\">
 <li>
 January 25, 2019, by Filip Jorissen:<br/>
 Revised initial equation implementation.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/971>#971</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/971\">#971</a>.
 </li>
 <li>
 December 2, 2018 by Filip Jorissen:<br/>

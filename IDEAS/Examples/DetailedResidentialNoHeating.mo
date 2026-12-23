@@ -2013,6 +2013,7 @@ This model only contains the building structure. The user can implement its own 
 February 27, 2025, by Jelger Jansen:<br/>
 Improve graphical representation of the building envelope, fix errors, and add unit test.
 See <a href=\"https://github.com/open-ideas/IDEAS/issues/1405\">#1405</a>.
+</li>
 <li>
 January 5, 2023 by Filip Jorissen:<br/>
 First implementation.

@@ -100,7 +100,7 @@ First implementation
 </html>", info="<html>
 <p>
 This model is a unit test for the 
-<a href=modelica://IDEAS.Buildings.Components.BaseClasses.ConductiveHeatTransfer.MonoLayer>
+<a href=\"modelica://IDEAS.Buildings.Components.BaseClasses.ConductiveHeatTransfer.MonoLayer\">
 IDEAS.Buildings.Components.BaseClasses.ConductiveHeatTransfer.MonoLayer</a> 
 model.
 </p>

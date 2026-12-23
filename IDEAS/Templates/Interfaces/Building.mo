@@ -172,7 +172,7 @@ Furthermore, the number of embeded ports of the structure is taken from the one 
 March 31, 2020, by Christina Protopapadaki:<br/>
 Parameter <code>isDH</code> defining if the building is connected to a DH grid is now set in the heating system model instead of here.
 The number of embeded ports of the structure is now taken from the one defined by the heating system: <code>nEmb=heatingSystem.nEmbPorts</code>.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1118>#1118</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1118\">#1118</a>.
 </li>
 </ul>
 </html>"),

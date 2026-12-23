@@ -75,7 +75,7 @@ First implementation
 </html>", info="<html>
 <p>
 This model is a unit test for the 
-<a href=modelica://IDEAS.Buildings.Components.BaseClasses.ConductiveHeatTransfer.MultiLayer>
+<a href=\"modelica://IDEAS.Buildings.Components.BaseClasses.ConductiveHeatTransfer.MultiLayer\">
 IDEAS.Buildings.Components.BaseClasses.ConductiveHeatTransfer.MultiLayer</a> 
 model.
 It verifies whether the total energy contained by a multi layer model is correct.

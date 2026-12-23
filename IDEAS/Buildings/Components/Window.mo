@@ -426,7 +426,7 @@ equation
     Documentation(info="<html>
 <p>
 This model should be used to model windows or other transparant surfaces.
-See <a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialSurface>IDEAS.Buildings.Components.Interfaces.PartialSurface</a> 
+See <a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialSurface\">IDEAS.Buildings.Components.Interfaces.PartialSurface</a> 
 for equations, options, parameters, validation and dynamics that are common for all surfaces and windows.
 </p>
 <h4>Typical use and important parameters</h4>
@@ -583,21 +583,21 @@ Added option for using 'normal' dynamics for the window glazing.
 Removed the option for having a combined state for 
 window and frame this this is non-physical.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/678>#678</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/678\">#678</a>.
 </li>
 <li>
 January 10, 2017, by Filip Jorissen:<br/>
 Removed declaration of 
 <code>A</code> since this is now declared in 
-<a href=modelica://IDEAS.Buildings.Components.Interfaces.PartialSurface>
+<a href=\"modelica://IDEAS.Buildings.Components.Interfaces.PartialSurface\">
 IDEAS.Buildings.Components.Interfaces.PartialSurface</a>.
 This is for 
-<a href=https://github.com/open-ideas/IDEAS/issues/609>#609</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/609\">#609</a>.
 </li>
 <li>
 January 10, 2017 by Filip Jorissen:<br/>
 Set <code>linExtRad = sim.linExtRadWin</code>.
-See <a href=https://github.com/open-ideas/IDEAS/issues/615>#615</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/615\">#615</a>.
 </li>
 <li>
 December 19, 2016, by Filip Jorissen:<br/>

@@ -566,7 +566,7 @@ Simplified <code>n50_computed</code> to <code>n50_int</code> since the if statem
 <li>
 November 11, 2024 by Lucas Verleyen:<br/>
 Change Medium to IDEAS.Media.Air and use 'constrainedby' for Modelica.Media.Interfaces.PartialMedium.
-This is for <a href=https://github.com/open-ideas/IDEAS/issues/1375>#1375</a>.
+This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1375\">#1375</a>.
 </li>
 <li>
 November 7, 2024, by Anna Dell'Isola and Jelger Jansen:<br/>
@@ -580,7 +580,7 @@ Modifications for interzonal airflow and stack-effect input.
 <li>
 April 26, 2024 by Jelger Jansen:<br/>
 Added parameter <code>ignAss</code> to ignore view factor asserts for non-physical unit test models.
-This is for <a href=https://github.com/open-ideas/IDEAS/issues/1272>#1272</a>.
+This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1272\">#1272</a>.
 </li> 
 <li>
 Februari 18, 2024, by Filip Jorissen:<br/>
@@ -639,7 +639,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/1131\">#1131</a>
 April 26, 2019 by Filip Jorissen:<br/>
 Set <code>massDynamics=if interzonalAirFlow.prescribesPressure then Modelica.Fluid.Types.Dynamics.SteadyState</code>
 such that the state is removed when the pressure is prescribed.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1021>#1021</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1021\">#1021</a>.
 </li>
 <li>
 April 11, 2019 by Filip Jorissen:<br/>
@@ -650,7 +650,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/1011\">#1011</a>.
 <li>
 January 25, 2019 by Filip Jorissen:<br/>
 Avoided redundant consistent initial equation for pressure in <code>airModel</code>.
-See <a href=https://github.com/open-ideas/IDEAS/issues/971>#971</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/971\">#971</a>.
 </li>
 <li>
 November 5, 2018 by Filip Jorissen:<br/>
@@ -691,7 +691,7 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/796\">#796</a>.
 <li>
 April 12, 2018 by Filip Jorissen:<br/>
 Propagated <code>energyDynamicsAir</code>.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/800>#800</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/800\">#800</a>.
 </li>
 <li>
 March 29, 2018 by Filip Jorissen:<br/>
@@ -712,13 +712,13 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/760\">#760</a>.
 <li>
 March 21, 2017, by Filip Jorissen:<br/>
 Changed linearisation and conservation of energy implementations for JModelica compatibility.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/559>#559</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/559\">#559</a>.
 </li>
 <li>
 February 1, 2017 by Filip Jorissen:<br/>
 Added option for disabling new view factor computation.
 See issue
-<a href=https://github.com/open-ideas/IDEAS/issues/663>#663</a>.
+<a href=\"https://github.com/open-ideas/IDEAS/issues/663\">#663</a>.
 </li>
 <li>
 January 24, 2017 by Filip Jorissen:<br/>

@@ -1425,7 +1425,7 @@ For the documentation of the zone parameters, see the documentation of
 <h4>Main equations</h4>
 <p>
 This model incorporates IDEAS components such as
-<a href=modelica://IDEAS.Buildings.Components.OuterWall>
+<a href=\"modelica://IDEAS.Buildings.Components.OuterWall\">
 IDEAS.Buildings.Components.OuterWall</a> and reproduces
 the same results as a model that would be constructed without 
 the use of this template.
@@ -1558,7 +1558,7 @@ Alternatively, the shading template can be extended.
 <h4>Validation</h4>
 <p>
 This implementation is compared with a manual implementation
-in <a href=modelica://IDEAS.Buildings.Validation.Tests.ZoneTemplateVerification2>
+in <a href=\"modelica://IDEAS.Buildings.Validation.Tests.ZoneTemplateVerification2\">
 IDEAS.Buildings.Validation.Tests.ZoneTemplateVerification2</a>.
 This gives identical results.
 </p>
@@ -1566,7 +1566,7 @@ This gives identical results.
 <p>
 An example of how this template may be used
 can be found in 
-<a href=modelica://IDEAS.Examples.PPD12>IDEAS.Examples.PPD12</a>.
+<a href=\"modelica://IDEAS.Examples.PPD12\">IDEAS.Examples.PPD12</a>.
 </p>
 <h4>Implementation</h4>
 <p>
@@ -1595,14 +1595,14 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/1415\">#1415</a> .
 <li>
 January 30, 2025, by Jelger Jansen:<br/>
 Updated default window glazing type to avoid obsolete type warning.
-See <a href=https://github.com/open-ideas/IDEAS/issues/1402>#1402</a>
-and <a href=https://github.com/open-ideas/IDEAS/issues/1410>#1410</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1402\">#1402</a>
+and <a href=\"https://github.com/open-ideas/IDEAS/issues/1410\">#1410</a>.
 </li>
 <li>
 March 27, 2024, by Lucas Verleyen:<br/>
 Added parameter <code>T_start_gro</code> for initial temperature of the ground (<code>layGro</code>).<br>
 According to the changes in SlabOnGround.<br>
-See <a href=https://github.com/open-ideas/IDEAS/issues/1292>#1292</a> for more information.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1292\">#1292</a> for more information.
 </li>
 <li>
 January 8, 2024, by Jelger Jansen:<br/>
@@ -1696,12 +1696,12 @@ See <a href=\"https://github.com/open-ideas/IDEAS/issues/760\">#760</a>.
 <li>
 April 26, 2017, by Filip Jorissen:<br/>
 Added asserts that check for illegal combinations of internal wall with exterior window.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/714>#714</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/714\">#714</a>.
 </li>
 <li>
 March 21, 2017, by Filip Jorissen:<br/>
 Changed bus parameters for JModelica compatibility.
-See issue <a href=https://github.com/open-ideas/IDEAS/issues/559>#559</a>.
+See issue <a href=\"https://github.com/open-ideas/IDEAS/issues/559\">#559</a>.
 Also removed obsolete each.
 </li>
 <li>

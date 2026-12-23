@@ -42,7 +42,7 @@ record RadiantSlabChar
 <p>
 Record containing the properties of a thermally activated building system (TABS) or floor heating system.
 The terminology from EN 15377 is followed, while the 
-<a href=modelica://IDEAS.Fluid.HeatExchangers.RadiantSlab.EmbeddedPipe>EmbeddedPipe</a> model
+<a href=\"modelica://IDEAS.Fluid.HeatExchangers.RadiantSlab.EmbeddedPipe\">EmbeddedPipe</a> model
 itself is based on the model of Koschenz and Lehmann.
 </p>
 <p>
@@ -60,7 +60,7 @@ the convective heat transfer coefficients (<code>alp1</code> and <code>alp2</cod
 </li>
 <li>
 the floor layer thicknesses (<code>S_1</code>, <code>S_2</code>) and pipe diameter (<code>d_a</code>) are subject to some constraints,
-which are checked in the <a href=modelica://IDEAS.Fluid.HeatExchangers.RadiantSlab.EmbeddedPipe>EmbeddedPipe</a> model, i.e.:
+which are checked in the <a href=\"modelica://IDEAS.Fluid.HeatExchangers.RadiantSlab.EmbeddedPipe\">EmbeddedPipe</a> model, i.e.:
 <ul>
 <li>
 <code>d_a &geq; S_1+S_2</code>
@@ -74,11 +74,10 @@ if <code>tabs=false</code>, then <code>d_a/2 &geq; S_2</code>
 </ul>
 </li>
 </ul>
-</p>
 <p>
 The default values of convective heat transfer coefficients <code>alp1</code> and <code>alp2</code> (in case of <code>tabs=true</code>)
 are determined using the interior convection correlations as provided in the documentation of 
-<a href=modelica://IDEAS.Buildings.Components.BaseClasses.ConvectiveHeatTransfer.InteriorConvection>
+<a href=\"modelica://IDEAS.Buildings.Components.BaseClasses.ConvectiveHeatTransfer.InteriorConvection\">
 IDEAS.Buildings.Components.BaseClasses.ConvectiveHeatTransfer.InteriorConvection</a>,
 for a room of <i>25 m<sup>2</sup></i> and a temperature difference between the slab and the room of <i>5°C</i>.
 If <code>tabs=false</code>, <code>alp2</code> is set equal to <i>&lambda;<sub>i</sub> / d<sub>i</sub></i>, 
@@ -98,7 +97,7 @@ D&uuml;bendorf, Switzerland: EMPA Energyiesysteme/Haustechnik, 2000, ISBN: 97839
 <li>
 August 12, 2025, by Jelger Jansen:<br/>
 Add convective heat transfer coefficient <code>alp1</code>, update default value of <code>alp2</code>, and update documentation.<br/>
-See <a href=https://github.com/open-ideas/IDEAS/issues/1381>#1381</a>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1381\">#1381</a>.
 </li>
 <li>
 May, 2013, by Roel De Coninck:<br/>

@@ -10,7 +10,7 @@ model NoVentilation
 <p>
 Model demonstrating the use of the ventilation system template 
 by redeclaring the ventilation model of 
-<a href=modelica://IDEAS.Templates.Ventilation.Examples.ConstantAirFlowRecup>ConstantAirFlowRecup</a>.
+<a href=\"modelica://IDEAS.Templates.Ventilation.Examples.ConstantAirFlowRecup\">ConstantAirFlowRecup</a>.
 </p>
 </html>",
 revisions="<html>

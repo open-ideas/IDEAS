@@ -20,6 +20,7 @@ such as:
 <a href=\"https://www.spftesting.info/\">SPF Testing</a>
 </li>
 </ul>
+<p>
 Electrical performance parameters and system loss factors are typically
 published in the commercial PV module datasheet provided by the manufacturer.
 </p>
