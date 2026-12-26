@@ -297,7 +297,7 @@ public
   parameter String outdoorFileName if usePollutantSchedule  "Name of the file containing the outdoor pollutant concentrations"   annotation (Dialog(enable=usePollutantSchedule, tab="Advanced", group="Outdoor pollutants",loadSelector(caption="Select the file")));
   parameter Integer nC(min=1)=1 "Number of tracers in the medium"  annotation (Dialog(enable=usePollutantSchedule,tab="Advanced", group="Outdoor pollutants"));
 
-  Modelica.Blocks.Interfaces.RealOutput C_outdoor[nC](unit="kg/kg");
+  Modelica.Blocks.Interfaces.RealOutput C_outdoor[nC](each unit="kg/kg");
 
 protected
   Modelica.Blocks.Routing.RealPassThrough winSpe "Wind speed"
@@ -618,6 +618,11 @@ equation
     Documentation(info="<html>
 </html>", revisions="<html>
 <ul>
+<li>
+December 26, 2026, by Martin Sj&ouml;lund:<br/>
+Add the missing <code>each</code> to the unit of <code>C_outdoor</code>.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1328\">#1328</a>.
+</li>
 <li>
 September 14, 2026, by Klaas De Jonge:<br/>
 Add optional outdoor air pollutant concentration file read
