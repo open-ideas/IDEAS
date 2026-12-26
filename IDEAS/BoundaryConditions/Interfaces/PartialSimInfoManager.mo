@@ -329,7 +329,7 @@ equation
   if usePollutantSchedule then
     connect(pollDat.pollutantsOutdoorAir, C_outdoor);
   else
-    C_outdoor= fill(0,1);
+    C_outdoor= fill(0, nC);
   end if;
 
   if strictConservationOfEnergy and computeConservationOfEnergy then
