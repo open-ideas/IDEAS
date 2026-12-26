@@ -9,15 +9,15 @@ model RectangularZoneExternalSurfaces
         nSurfExt=2));
   IDEAS.Buildings.Components.OuterWall outerWall[2](
     redeclare IDEAS.Buildings.Validation.Data.Constructions.HeavyWall constructionType,
-    inc=IDEAS.Types.Tilt.Wall,
-    azi=zone.aziA,
-    A=zone.h*zone.l/2)
+    each inc=IDEAS.Types.Tilt.Wall,
+    each azi=zone.aziA,
+    each A=zone.h*zone.l/2)
     annotation (Placement(transformation(extent={{-64,48},{-52,68}})));
   IDEAS.Buildings.Components.OuterWall outerWall1[2](
     redeclare IDEAS.Buildings.Validation.Data.Constructions.HeavyWall constructionType,
-    inc=IDEAS.Types.Tilt.Wall,
-    azi=zone.aziA,
-    A=zone.h*zone.l/2)
+    each inc=IDEAS.Types.Tilt.Wall,
+    each azi=zone.aziA,
+    each A=zone.h*zone.l/2)
     annotation (Placement(transformation(extent={{-60,-34},{-48,-14}})));
 equation
   connect(outerWall[1].propsBus_a, zone.proBusExt[1]) annotation (Line(
@@ -50,6 +50,11 @@ to a face related propsBus.
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 26, 2026, by Martin Sj&ouml;lund:<br/>
+Add the missing <code>each</code> to the modifiers of the outer walls.
+See <a href=\"https://github.com/open-ideas/IDEAS/issues/1328\">#1328</a>.
+</li>
 <li>
 August 28, 2018 by Damien Picard:<br/>
 First implementation
