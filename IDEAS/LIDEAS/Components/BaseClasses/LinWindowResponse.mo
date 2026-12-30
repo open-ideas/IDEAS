@@ -100,12 +100,12 @@ model LinWindowResponse
         extent={{-7,-7},{7,7}},
         rotation=90,
         origin={-7,19})));
-  Modelica.Blocks.Math.Gain[   nLay] SwAbsDifProd(k=SwAbsDif)  annotation (Placement(
+  Modelica.Blocks.Math.Product[nLay] SwAbsDifProd annotation (Placement(
         transformation(
         extent={{-7,-7},{7,7}},
         rotation=90,
         origin={19,17})));
-  Modelica.Blocks.Math.Gain    SwTransDifProd(k=SwTransDif)  annotation (Placement(
+  Modelica.Blocks.Math.Product SwTransDifProd annotation (Placement(
         transformation(
         extent={{-7,-7},{7,7}},
         rotation=90,
@@ -114,8 +114,25 @@ model LinWindowResponse
         extent={{8,-8},{-8,8}},
         rotation=-90,
         origin={-32,48})));
+  Modelica.Blocks.Interfaces.RealInput y
+    "Window opening, y=0 is closed"
+    annotation (Placement(transformation(extent={{-120,-100},{-80,-60}})));
+  Modelica.Blocks.Sources.RealExpression[nLay] SwAbsDirExp(
+    y={(1 - y)*SwAbsDir.y[i] for i in 1:nLay})
+    "Direct absorptance, zero if the window is fully open";
+  Modelica.Blocks.Sources.RealExpression SwTransDirExp(
+    y=(1 - y)*SwTransDir.y[1] + y)
+    "Direct transmittance, one if the window is fully open";
+  Modelica.Blocks.Sources.RealExpression[nLay] SwAbsDifExp(
+    y={(1 - y)*SwAbsDif[i] for i in 1:nLay})
+    "Diffuse absorptance, zero if the window is fully open";
+  Modelica.Blocks.Sources.RealExpression SwTransDifExp(
+    y=(1 - y)*SwTransDif + y)
+    "Diffuse transmittance, one if the window is fully open";
 
 equation
+  connect(SwAbsDifExp.y, SwAbsDifProd.u2);
+  connect(SwTransDifExp.y, SwTransDifProd.u2);
   connect(Abs_flow.port, iSolAbs) annotation (Line(
       points={{4.89859e-016,86},{0,86},{0,100}},
       color={191,0,0},
@@ -132,11 +149,11 @@ equation
       points={{-100,60},{-60,60},{-60,4},{-11.2,4},{-11.2,10.6}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(SwAbsDir.y, SwAbsDirProd.u2) annotation (Line(
+  connect(SwAbsDirExp.y, SwAbsDirProd.u2) annotation (Line(
       points={{-29,-1.1},{-29,13.45},{-28.8,13.45},{-28.8,10.6}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(SwTransDir.y[1], SwTransDirProd.u2) annotation (Line(
+  connect(SwTransDirExp.y, SwTransDirProd.u2) annotation (Line(
       points={{-3,-1.1},{-3,13.45},{-2.8,13.45},{-2.8,10.6}},
       color={0,0,127},
       smooth=Smooth.None));
@@ -145,7 +162,7 @@ equation
         points={{-100,60},{-60,60},{-60,4},{-37.2,4},{-37.2,10.6}},
         color={0,0,127},
         smooth=Smooth.None));
-    connect(solDif, SwAbsDifProd[i].u) annotation (Line(
+    connect(solDif, SwAbsDifProd[i].u1) annotation (Line(
         points={{-100,20},{-62,20},{-62,2},{19,2},{19,8.6}},
         color={0,0,127},
         smooth=Smooth.None));
@@ -196,7 +213,7 @@ equation
       points={{45,24.7},{45,32},{52,32},{52,-80},{106,-80}},
       color={0,0,127},
       smooth=Smooth.None));
-  connect(solDif, SwTransDifProd.u) annotation (Line(
+  connect(solDif, SwTransDifProd.u1) annotation (Line(
       points={{-100,20},{-66,20},{-66,0},{45,0},{45,8.6}},
       color={0,0,127},
       smooth=Smooth.None));
@@ -279,6 +296,14 @@ The properties for absorption by and transmission through the glazing are taken 
 </p>
 </html>", revisions="<html>
 <ul>
+<li>
+December 30, 2026, by Martin Sj&ouml;lund:<br/>
+Added the input <code>y</code> for the window opening, as in
+<a href=\"modelica://IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.SwWindowResponse\">
+IDEAS.Buildings.Components.BaseClasses.RadiativeHeatTransfer.SwWindowResponse</a>.<br/>
+This is for
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1489\">#1489</a>.
+</li>
 <li>
 August 24, 2018 by Filip Jorissen: <br/> 
 Revised implementation for
