@@ -4,12 +4,8 @@ model PVTCollectorValidation
   extends IDEAS.Fluid.PVTCollectors.Validation.BaseClasses.PartialPVTCollectorValidation(
     eleLosFac = 0.07);
 
-  outer Modelica.Blocks.Sources.CombiTimeTable meaDat(
-    tableOnFile=true,
-    tableName="data",
-    fileName=Modelica.Utilities.Files.loadResource(
-        "modelica://IDEAS/Resources/Data/Fluid/PvtCollectors/Validation/PVT_UN/PVT_UN_measurements.txt"),
-    columns=1:25) annotation (Placement(transformation(extent={{78,70},
+  outer Modelica.Blocks.Sources.CombiTimeTable meaDat
+    "Measurement data, set in the model that uses this collector" annotation (Placement(transformation(extent={{78,70},
             {58,90}})));
 
   IDEAS.Fluid.PVTCollectors.Validation.BaseClasses.ISO9806HeatLossValidation
@@ -187,6 +183,13 @@ Special Issue on Modelica, FMI, and Open Standards.
 </html>",
 revisions="<html>
 <ul>
+<li>
+December 30, 2026, by Martin Sj&ouml;lund:<br/>
+Removed the modifiers of the outer component <code>meaDat</code>. They are not allowed,
+and the inner component has them.<br/>
+This is for
+<a href=\"https://github.com/open-ideas/IDEAS/issues/1328\">#1328</a>.
+</li>
 <li>
 March 11, 2026, by Lone Meertens:<br/>
 Updated thermal formulation from ISO 9806:2013 to ISO 9806:2017 and added
