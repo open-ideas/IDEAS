@@ -14,9 +14,11 @@ model ZoneStatic "Zone with constant boundary conditions"
           "First zone"
     annotation (Placement(transformation(extent={{20,0},{40,20}})));
   IDEAS.Buildings.Components.Interfaces.DummyConnection dummyConnection(
+    redeclare package Medium = Medium,
     A=15, T=Medium.T_default)
     annotation (Placement(transformation(extent={{-40,-20},{-20,0}})));
   IDEAS.Buildings.Components.Interfaces.DummyConnection dummyConnection1(
+    redeclare package Medium = Medium,
     A=10, T=Medium.T_default,
     inc(k=IDEAS.Types.Tilt.Ceiling))
     annotation (Placement(transformation(extent={{-40,20},{-20,40}})));
@@ -54,6 +56,11 @@ equation
         "Simulate and plot"),
     Documentation(revisions="<html>
 <ul>
+<li>
+December 30, 2026, by Martin Sj&ouml;lund:<br/>
+Redeclared the medium of the dummy connections, because the default medium is partial.<br/>
+This is for <a href=\"https://github.com/open-ideas/IDEAS/issues/1328\">#1328</a>.
+</li>
 <li>
 April 26, 2024 by Jelger Jansen:<br/>
 Set parameter <code>ignAss</code> to ignore view factor assert.
